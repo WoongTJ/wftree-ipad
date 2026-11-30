@@ -542,6 +542,12 @@ html.touch .pr-b{height:32px;min-width:36px;font-size:12px}
 .prwrap{padding:0 14px 16px;min-width:0}
 /* 진행현황판(보기 전용)에서는 기획 규칙을 읽기만 한다 */
 html[data-progress="1"] #prAdd,html[data-progress="1"] .pr-ops,html[data-progress="1"] .pr-hint{display:none}
+
+/* ---------- 지난 작업 이어서 열기 (v1.2.6) ---------- */
+.dt-resume{flex:0 0 auto;margin-left:auto;margin-right:8px;align-self:center;height:26px;padding:0 12px;border-radius:999px;border:1px solid var(--accent);background:var(--accentSoft);color:var(--accent);font-size:12px;font-weight:700;white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.dt-resume:hover{background:var(--accent);color:var(--accentInk)}
+.dt-resume[hidden]{display:none !important}
+html.touch .dt-resume{height:32px;font-size:13px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0B1728">
@@ -552,7 +558,7 @@ html[data-progress="1"] #prAdd,html[data-progress="1"] .pr-ops,html[data-progres
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 </head>
 <body>
-<div class="doctabs" id="docTabs" role="tablist" aria-label="열린 문서"><div class="dt-list" id="docTabList"></div><button type="button" class="dt-add" id="docTabAdd" title="새 탭 (새 문서)" aria-label="새 탭">+</button></div>
+<div class="doctabs" id="docTabs" role="tablist" aria-label="열린 문서"><div class="dt-list" id="docTabList"></div><button type="button" class="dt-add" id="docTabAdd" title="새 탭 (새 문서)" aria-label="새 탭">+</button><button type="button" class="dt-resume" id="docResume" hidden title="지난번에 작업하던 문서를 다시 연다">↺ 이어서 열기</button></div>
 <div class="app">
   <div id="drawerMask" class="drawer-mask" hidden></div>
   <header class="top">
@@ -795,7 +801,7 @@ function isoNow(){ const d = new Date(), o = -d.getTimezoneOffset(), p = n => St
 function nowStr(){ const d = new Date(); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + ':' + String(d.getSeconds()).padStart(2,'0'); }
 
 /* ---------- 상태 ---------- */
-const APP_BUILD = '1.2.5-ipad.5';
+const APP_BUILD = '1.2.6-ipad.1';
 const S = { doc:null, viewId:null, sel:null, tool:'select', cams:{}, undo:[], redo:[], drag:null, theme:'dark', colorBy:'status', autoTimer:null, warnings:[], multi:new Set(), back:[], flt:{status:'', type:'', owner:'', done:'all'}, autoGroup:true, runs:[], tab:'log', sim:null, rev:0, dirty:false, focus:null, fileLabel:null, handle:null, filePath:null, savedAt:'', ptrs:new Map(), pinch:null, holdTimer:null, textEdit:null, tabs:null, tabId:null, srcHash:null };
 
 /* ---------- 불러오기와 정규화 ---------- */
@@ -959,6 +965,39 @@ function autosaveNow(){
     if (!lsOk){ $('#autosaveState').textContent = '자동 저장 실패'; log('자동 저장 실패: ' + (lsErr || e).message, true); }
   });
   if (lsOk) $('#autosaveState').textContent = '자동 저장됨 ' + nowStr();
+}
+/* ---------- 지난 작업 이어서 열기 (v1.2.6) ---------- */
+const docNodeCount = a => { try { return ((a && a.doc && a.doc.nodes) || []).length; } catch (e){ return 0; } };
+const docHasWork = a => !!(a && a.doc) && (docNodeCount(a) > 0 || (Array.isArray(a.tabs) && a.tabs.some(t => t && t.doc && (t.doc.nodes || []).length)));
+function prepareResume(){
+  S.prev = null;
+  const ls = readAutosaveLS();
+  if (docHasWork(ls)) { S.prev = ls; showResume(); }
+  idbOp('readonly', st => st.get('auto')).then(b => {
+    const cand = [ls, b].filter(docHasWork).sort((x, y) => String(y.savedAt || '').localeCompare(String(x.savedAt || '')))[0];
+    if (cand){ S.prev = cand; showResume(); return idbOp('readwrite', st => st.put(cand, 'prev')); }
+    return idbOp('readonly', st => st.get('prev')).then(p => { if (docHasWork(p) && !S.prev){ S.prev = p; showResume(); } });
+  }).catch(() => {});
+}
+function showResume(){
+  const btn = $('#docResume'); if (!btn || !S.prev) return;
+  const d = S.prev.doc || {}, nm = (d.meta || {}).project || '지난 작업';
+  const n = Array.isArray(S.prev.tabs) && S.prev.tabs.length > 1 ? ` 외 ${S.prev.tabs.length - 1}개` : '';
+  const t = S.prev.savedAt ? new Date(S.prev.savedAt) : null;
+  const when = t && !isNaN(t) ? ` · ${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')} ${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}` : '';
+  btn.textContent = `↺ 이어서 열기: ${nm}${n}${when}`;
+  btn.title = '지난번에 작업하던 문서를 다시 연다 (' + nm + n + ')';
+  btn.hidden = false;
+  btn.onclick = resumePrev;
+}
+function resumePrev(){
+  if (!S.prev) return;
+  const busy = (typeof anyDirty === 'function' && anyDirty()) || (S.doc && (S.doc.nodes || []).length);
+  if (busy && !confirm('지금 열린 문서를 닫고 지난 작업을 열까요?\n저장하지 않은 내용은 사라집니다.')) return;
+  applyAutosave(S.prev, '지난 작업'); S.dirty = true; updateTitle(); renderAll();
+  $('#autosaveState').textContent = '지난 작업을 이어서 열었다';
+  const btn = $('#docResume'); if (btn) btn.hidden = true;
+  toast('지난 작업을 이어서 열었습니다');
 }
 function readAutosaveLS(){
   try { const a = JSON.parse(localStorage.getItem(LS_AUTO) || 'null'); if (a && a.doc) return a; }
@@ -3024,16 +3063,21 @@ function init(){
   let theme = null; try { theme = localStorage.getItem(LS_THEME); } catch (e) {}
   try { const cb = localStorage.getItem(LS_COLOR); if (cb === 'kind' || cb === 'status') S.colorBy = cb; } catch (e) {}
   if ($('#colorBy')) $('#colorBy').value = S.colorBy;
+  /* v1.2.6: 켤 때는 새 문서로 시작한다. 지난 작업은 'prev' 칸에 옮겨 두고 '이어서 열기' 버튼으로만 연다.
+     진행현황판(data-progress=1)과 시험(__WFTREE_AUTORESTORE)은 예전처럼 동작한다. */
+  const freshStart = !window.__WFTREE_AUTORESTORE && document.documentElement.getAttribute('data-progress') !== '1';
+  if (freshStart) prepareResume();
   let restored = false;
-  const a = readAutosaveLS();
+  const a = freshStart ? null : readAutosaveLS();
   if (a && a.doc){ applyAutosave(a, '자동 저장본'); restored = true; }
   if (!restored){
+    if (freshStart){ loadDoc(blankDoc(), '새 문서'); } else
     loadDoc(JSON.parse($('#sampleDoc').textContent), '예시 문서');
     idbOp('readonly', st => st.get('auto')).then(b => {
       if (b && b.doc && !S.dirty && (S.doc.nodes || []).length === (JSON.parse($('#sampleDoc').textContent).nodes || []).length){
         /* 로컬스토리지가 비었을 때만 기기 저장소 본으로 연다. 이미 사용자가 손을 댄 뒤에는 덮지 않는다. */
       }
-      if (b && b.doc && !window.__WFTREE_SKIP_IDB){
+      if (b && b.doc && !window.__WFTREE_SKIP_IDB && !freshStart){
         const sampleTitle = (JSON.parse($('#sampleDoc').textContent).meta || {}).project;
         const stillSample = !S.dirty && (S.doc.meta || {}).project === sampleTitle && !S.fileLabel;
         if (stillSample){ applyAutosave(b, '자동 저장본(기기 저장소)'); S.dirty = true; updateTitle(); renderAll(); $('#autosaveState').textContent = '자동 저장본에서 열었다'; }
