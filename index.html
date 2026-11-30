@@ -482,6 +482,66 @@ html.compact .left.slim .left-slim{display:flex;flex-direction:column;gap:6px;pa
 html.compact .left-slim .slim-p{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--accent);display:grid;place-items:center;padding:0}
 html.touch .top,html.compact .top{padding-top:max(0px, env(safe-area-inset-top))}
 html.touch .left .sec:first-of-type,html.compact .left-body > .sec:first-child{padding-top:10px}
+
+/* ---------- 문서 탭 (v1.2.5) : 맨 위 한 줄, 그 아래가 예전 앱 화면 ---------- */
+:root{--dtabs-h:34px}
+html.touch{--dtabs-h:42px}
+.doctabs{position:fixed;left:0;right:0;top:0;z-index:18;height:calc(var(--dtabs-h) + env(safe-area-inset-top, 0px));padding-top:env(safe-area-inset-top, 0px);display:flex;align-items:flex-end;gap:2px;background:color-mix(in srgb,var(--bg) 70%,var(--top));border-bottom:1px solid var(--line);padding-left:6px;padding-right:6px}
+.app{top:calc(var(--dtabs-h) + env(safe-area-inset-top, 0px))}
+html.touch .app>.top,html.compact .app>.top{padding-top:0}
+.dt-list{display:flex;align-items:flex-end;gap:2px;min-width:0;height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;flex:0 1 auto;-webkit-overflow-scrolling:touch}
+.dt-list::-webkit-scrollbar{height:3px}
+.dtab{position:relative;display:flex;align-items:center;gap:6px;flex:0 0 auto;height:calc(var(--dtabs-h) - 6px);max-width:240px;min-width:110px;padding:0 4px 0 10px;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;background:transparent;color:var(--muted);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-x}
+.dtab:hover{background:color-mix(in srgb,var(--top) 60%,transparent);color:var(--ink2)}
+.dtab.on{background:var(--top);color:var(--ink);border-color:var(--line);box-shadow:inset 0 -3px 0 var(--accent);font-weight:700}
+.dtab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--top)}
+.dtab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.dt-badge{flex:0 0 auto;height:16px;padding:0 4px;border-radius:4px;background:var(--accent);color:var(--accentInk);font-size:9px;font-weight:700;line-height:16px;letter-spacing:.02em}
+.dtab:not(.on) .dt-badge{background:var(--btn);color:var(--muted);border:1px solid var(--line2);line-height:14px}
+.dt-name{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.dt-dirty{flex:0 0 auto;color:var(--warn);font-size:10px;line-height:1}
+.dt-x{flex:0 0 auto;width:22px;height:22px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:15px;line-height:20px}
+.dt-x:hover{background:var(--btn);color:var(--ink)}
+.dt-add{flex:0 0 auto;align-self:center;width:28px;height:24px;padding:0;border:1px solid var(--line);border-radius:7px;background:var(--btn);color:var(--ink2);font-size:16px;font-weight:700;line-height:20px}
+.dt-add:hover{border-color:var(--accent);color:var(--accent)}
+.dtab .inline-edit{font-size:13px;height:24px;padding:0 6px;min-width:8em}
+html.touch .dtab{min-width:130px;font-size:13px}
+html.touch .dt-x{width:32px;height:32px}
+html.touch .dt-add{width:40px;height:32px}
+html.touch .dt-list{scrollbar-width:none}
+/* 진행현황판(build_progress_html.py로 만든 보기 전용 HTML)에서는 문서 탭 줄을 숨긴다 */
+html[data-progress="1"] #docTabs{display:none}
+html[data-progress="1"] .app{top:0}
+html[data-progress="1"].touch .app>.top,html[data-progress="1"].compact .app>.top{padding-top:max(0px, env(safe-area-inset-top))}
+
+/* ---------- 기획 규칙 카드 (v1.2.5) ---------- */
+.plancard{margin:12px 0 0;padding:10px 12px 8px;border:2px solid var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accentSoft) 70%,var(--panel));box-shadow:var(--shadow)}
+.plancard .pr-head{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.plancard .pr-head b{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:-.01em}
+.plancard .pr-cnt{min-width:20px;height:18px;padding:0 6px;border-radius:9px;background:var(--accent);color:var(--accentInk);font-size:10px;font-weight:700;line-height:18px;text-align:center}
+.plancard .pr-head .btn{margin-left:auto;border-color:var(--accent);color:var(--accent)}
+.pr-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.pr-item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 6px;padding:6px 6px 4px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.pr-item:hover{border-color:var(--accent)}
+.pr-n{font-weight:700;color:var(--accent);font-size:12.5px;line-height:1.5}
+.pr-t{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;cursor:text}
+.pr-t em{color:var(--muted);font-weight:500}
+.pr-ops{grid-column:2;display:flex;gap:4px;justify-content:flex-end;opacity:.55}
+.pr-item:hover .pr-ops,.pr-item:focus-within .pr-ops{opacity:1}
+.pr-b{height:22px;min-width:24px;padding:0 6px;border:1px solid var(--line2);border-radius:6px;background:var(--btn);color:var(--ink2);font-size:10.5px;font-weight:700}
+.pr-b:disabled{opacity:.35;cursor:default}
+.pr-b.danger{color:var(--warn);border-color:var(--warn)}
+.pr-hint{margin-top:6px;font-size:10px;color:var(--muted)}
+.pr-empty{color:var(--ink2)}
+.pr-edit.inline-edit{font-size:14px;font-weight:600;min-height:72px;height:auto;resize:vertical;padding-right:6px;padding-bottom:36px}
+.pr-t .inline-edit-done{top:auto;bottom:4px}
+.pr-warn{margin:8px 2px 4px;font-size:11px;color:var(--muted)}
+.pr-warn span{opacity:.85}
+html.touch .pr-ops{opacity:1}
+html.touch .pr-b{height:32px;min-width:36px;font-size:12px}
+.prwrap{padding:0 14px 16px;min-width:0}
+/* 진행현황판(보기 전용)에서는 기획 규칙을 읽기만 한다 */
+html[data-progress="1"] #prAdd,html[data-progress="1"] .pr-ops,html[data-progress="1"] .pr-hint{display:none}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0B1728">
@@ -492,6 +552,7 @@ html.touch .left .sec:first-of-type,html.compact .left-body > .sec:first-child{p
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 </head>
 <body>
+<div class="doctabs" id="docTabs" role="tablist" aria-label="열린 문서"><div class="dt-list" id="docTabList"></div><button type="button" class="dt-add" id="docTabAdd" title="새 탭 (새 문서)" aria-label="새 탭">+</button></div>
 <div class="app">
   <div id="drawerMask" class="drawer-mask" hidden></div>
   <header class="top">
@@ -734,8 +795,8 @@ function isoNow(){ const d = new Date(), o = -d.getTimezoneOffset(), p = n => St
 function nowStr(){ const d = new Date(); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + ':' + String(d.getSeconds()).padStart(2,'0'); }
 
 /* ---------- 상태 ---------- */
-const APP_BUILD = '1.2.4-ipad.3';
-const S = { doc:null, viewId:null, sel:null, tool:'select', cams:{}, undo:[], redo:[], drag:null, theme:'dark', colorBy:'status', autoTimer:null, warnings:[], multi:new Set(), back:[], flt:{status:'', type:'', owner:'', done:'all'}, autoGroup:true, runs:[], tab:'log', sim:null, rev:0, dirty:false, focus:null, fileLabel:null, handle:null, filePath:null, savedAt:'', ptrs:new Map(), pinch:null, holdTimer:null, textEdit:null };
+const APP_BUILD = '1.2.5-ipad.4';
+const S = { doc:null, viewId:null, sel:null, tool:'select', cams:{}, undo:[], redo:[], drag:null, theme:'dark', colorBy:'status', autoTimer:null, warnings:[], multi:new Set(), back:[], flt:{status:'', type:'', owner:'', done:'all'}, autoGroup:true, runs:[], tab:'log', sim:null, rev:0, dirty:false, focus:null, fileLabel:null, handle:null, filePath:null, savedAt:'', ptrs:new Map(), pinch:null, holdTimer:null, textEdit:null, tabs:null, tabId:null, srcHash:null };
 
 /* ---------- 불러오기와 정규화 ---------- */
 function normEvidence(o){
@@ -781,8 +842,9 @@ function normalize(raw){
     }
     const prev = Array.isArray(doc.nodes) ? doc.nodes : [];
     doc.nodes = prev.concat(Array.from(canon.values()).filter(c => !prev.some(p => p.id === c.id)));
-    warns.push('v1 형식 파일을 최상위 칸 구조로 읽었다');
+    if (doc.views.some(v => (v.nodes || []).length)) warns.push('v1 형식 파일을 최상위 칸 구조로 읽었다');
   }
+  normPlanRules(doc).forEach(x => warns.push(x));
   return {doc, warns};
 }
 
@@ -885,12 +947,12 @@ function idbOp(mode, fn){
     } catch (e){ rej(e); }
   });
 }
-function autosavePayload(){ return {doc:S.doc, viewId:S.viewId, savedAt:new Date().toISOString()}; }
+function autosavePayload(){ return Object.assign({doc:S.doc, viewId:S.viewId, savedAt:new Date().toISOString()}, tabsPayload()); }
 function autosaveNow(){
   const payload = autosavePayload();
   let lsOk = false, lsErr = null;
   try { localStorage.setItem(LS_AUTO, JSON.stringify(payload)); lsOk = true; }
-  catch (e){ lsErr = e; }
+  catch (e){ lsErr = e; try { localStorage.removeItem(LS_AUTO); } catch (_) {} }
   idbOp('readwrite', st => st.put(payload, 'auto')).then(() => {
     if (!lsOk) $('#autosaveState').textContent = '자동 저장됨(기기 저장소) ' + nowStr();
   }).catch(e => {
@@ -904,8 +966,11 @@ function readAutosaveLS(){
   return null;
 }
 function applyAutosave(a, source){
+  tabsInit(); S.tabs = [{id:S.tabId}];
   loadDoc(a.doc, source);
   if (a.viewId && S.doc.views.some(v => v.id === a.viewId)) S.viewId = a.viewId;
+  const n = restoreTabs(a);
+  if (n > 1) log(`${source}: 문서 탭 ${n}개를 되살렸다`);
 }
 
 /* ---------- 테마 ---------- */
@@ -1193,6 +1258,7 @@ function renderTop(){
     $('#progress').innerHTML = `<span>완료 <b>${done}/${denom}</b></span><span class="bar"><i style="width:${pct}%"></i></span><span>${pct}%</span>`;
   }
   $('#backBar').hidden = !S.back.length;
+  renderDocTabs();
 }
 function palBtn(type){
   const ti = typeInfo(type);
@@ -1324,7 +1390,7 @@ function fitPanelFields(root){
 const sel = (f, val, opts) => `<select id="f-${f}" data-f="${f}">${opts.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o === '' ? '(없음)' : o]; return `<option value="${esc(v)}"${String(v) === String(val == null ? '' : val) ? ' selected' : ''}>${esc(l)}</option>`; }).join('')}</select>`;
 const chk = (f, val) => `<input id="f-${f}" data-f="${f}" type="checkbox"${val ? ' checked' : ''} style="width:auto;min-height:0">`;
 function renderPanel(){
-  if (S.ov){ $('#panel').innerHTML = overviewPanelHTML(); return; }
+  if (S.ov){ $('#panel').innerHTML = overviewPanelHTML() + planRulesHTML(); return; }
   const pn = $('#panel'), focusF = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.f : null;
   const s = S.sel, v = view(); let h = '';
   if (s && s.k === 'node' && placeOf(s.id)){
@@ -1389,13 +1455,14 @@ function renderPanel(){
     h += F('g-title', '이름', ta1('g-title', g.title)) + F('g-kind', '종류 (레인·구역·상자 또는 직접 입력)', inp('g-kind', g.kind, 'list="gkinds"') + `<datalist id="gkinds">${GROUP_KINDS.map(k => `<option value="${k}">`).join('')}</datalist>`);
     h += F('g-members', '들어 있는 칸 (쉼표)', ta1('g-members', (g.memberIds || []).join(', '))) + `<button class="btn sm danger" type="button" id="delSel">묶음 지우기</button></div>`;
   } else {
-    const m = S.doc.meta || {}; const w = integrity();
+    const m = S.doc.meta || {};
     h += `<div class="rhead"><div class="k">보기 · ${esc(v.id)}</div><h2>${esc(v.title || v.id)}</h2><div class="s">${esc(viewKind(v))} · 칸 ${(v.nodes || []).length} · 선 ${(v.edges || []).length}</div></div><div class="fields">`;
     h += F('v-title', '보기 이름', ta1('v-title', v.title)) + F('v-type', '보기 종류', sel('v-type', v.type || '흐름도', [['흐름도', '흐름도'], ['시스템 구조도', '구조도']]));
     h += `<div class="fsec">문서</div>` + F('m-project', '프로젝트', ta1('m-project', m.project)) + `<div class="g2">${F('m-version', '판', inp('m-version', m.version))}${F('m-date', '날짜', inp('m-date', m.date))}</div>`;
     h += F('m-docKind', '문서 성격', sel('m-docKind', m.docKind || '', [['', '(없음)'], ['design', '설계 문서'], ['run', '실행 흐름']]));
-    h += `<div class="fsec">규칙 경고 ${w.length}건 (저장은 막지 않는다)</div>` + (w.length ? w.slice(0, 40).map(x => `<div class="note-line">${esc(x)}</div>`).join('') : '<div class="note-line">경고 없음</div>') + `</div>`;
+    h += `</div>`;
   }
+  h += planRulesHTML();
   const ae = document.activeElement, caret = (ae && ae.dataset && ae.dataset.f === focusF && typeof ae.selectionStart === 'number') ? [ae.selectionStart, ae.selectionEnd] : null;
   pn.innerHTML = h;
   if (focusF){
@@ -1487,6 +1554,7 @@ function integrity(){
       if (n.type === 'end' && outs) w.push(`보기 ${v.id}의 끝 칸 ${p.id}에서 선이 나간다`); });
     (v.groups || []).forEach(g => (g.memberIds || []).forEach(m => { if (!here.has(m)) w.push(`보기 ${v.id} 묶음 ${g.id}의 ${m}가 이 보기에 없다`); }));
   }
+  planRuleWarnings(d).forEach(x => w.push(x));
   return w;
 }
 
@@ -2809,7 +2877,7 @@ function bind(){
   $('#themeDark').onclick = () => setTheme('dark', true); $('#themeLight').onclick = () => setTheme('light', true);
   $('#colorBy').addEventListener('change', e => setColorBy(e.target.value, true));
   $('#btnExpandAll').onclick = () => setAllCollapsed(false); $('#btnCollapseAll').onclick = () => setAllCollapsed(true);
-  $('#btnNew').onclick = newDoc; $('#btnSave').onclick = () => saveDoc(false); $('#btnSaveAs').onclick = () => saveDoc(true); $('#btnOpen').onclick = openDoc;
+  $('#btnNew').onclick = () => newTab(); $('#btnSave').onclick = () => saveDoc(false); $('#btnSaveAs').onclick = () => saveDoc(true); $('#btnOpen').onclick = openDoc;
   $('#fileInput').setAttribute('accept', '.json,.wftree.json,.mmd,.md,.txt,application/json,text/plain');
   $('#fileInput').onchange = async e => { const f = e.target.files[0]; if (!f) return; const txt = await f.text(); openText(txt, f.name); e.target.value = ''; };
   $('#btnUndo').onclick = undo; $('#btnRedo').onclick = redo; $('#btnDelete').onclick = deleteSel;
@@ -2924,6 +2992,7 @@ function bind(){
   document.addEventListener('change', e => { const el = e.target; if (el && el.dataset && /^(INPUT|TEXTAREA)$/.test(el.tagName)) el.dataset.v0 = el.value; }, true);
   document.addEventListener('keydown', e => {
     if (!$('#modal').hidden){ if (e.key === 'Escape'){ $('#modal').hidden = true; } return; }
+    if (tabKey(e)) return;
     const tag = (e.target.tagName || '').toLowerCase(); let typing = tag === 'input' || tag === 'textarea' || tag === 'select';
     const k = e.key.toLowerCase();
     const undoKey = (e.ctrlKey || e.metaKey) && !e.altKey && (k === 'z' || k === 'y');
@@ -2944,12 +3013,12 @@ function bind(){
   $('#world').addEventListener('click', e => { const l = e.target.closest('.lk'); if (l) return linkClick(l, e); const sh = e.target.closest('.nb.share'); if (sh) linkClick(sh, e); });
   document.addEventListener('pointerdown', e => { if (!e.target.closest('#popMenu')) closePop(); }, true);
   window.addEventListener('beforeunload', e => { if (S.dirty && !HOST){ e.preventDefault(); e.returnValue = ''; } });
-  bindLinks(); bindOverview(); bindFocusBar(); initHint(); initHost();
+  bindLinks(); bindOverview(); bindFocusBar(); initHint(); initHost(); bindTabs(); bindPlanRules();
 }
 function setTool(t){ S.tool = t; $('#toolSelect').classList.toggle('on', t === 'select'); $('#toolHand').classList.toggle('on', t === 'hand'); $('#canvas').classList.toggle('hand', t === 'hand'); }
 function init(){
   try { S.autoGroup = localStorage.getItem('wftree.autoGroup') !== '0'; } catch (e) {}
-  loadChrome(); bind(); setTool('select'); syncChrome();
+  tabsInit(); loadChrome(); bind(); setTool('select'); syncChrome();
   if ($('#appBuild')) $('#appBuild').textContent = 'v' + APP_BUILD;
 
   let theme = null; try { theme = localStorage.getItem(LS_THEME); } catch (e) {}
@@ -3147,10 +3216,11 @@ function fileName(){ return S.fileLabel || (baseName() + '.wftree.json'); }
 function updateTitle(){
   document.title = (S.dirty ? '● ' : '') + (S.fileLabel || '저장 안 한 문서') + ' — 워크플로우 트리 제작기';
   const el = $('#fileState'); if (el){ el.textContent = S.dirty ? '● 저장 안 됨' : (S.savedAt ? `저장됨 ${S.savedAt}` : '파일로 저장 전'); el.className = 'fstate' + (S.dirty ? ' dirty' : ''); el.title = S.fileLabel ? `파일: ${S.filePath || S.fileLabel}` : '아직 파일로 저장하지 않았다. 편집 내용은 자동 저장(브라우저 안)만 된다.'; }
-  if (HOST && HOST.setDirty) HOST.setDirty(!!S.dirty, S.fileLabel || '');
+  if (HOST && HOST.setDirty) HOST.setDirty(anyDirty(), S.fileLabel || '');
+  renderDocTabs();
 }
 function noteSaved(kind, where, handle, path){
-  if (kind === 'json'){ S.dirty = false; S.savedAt = fmtClock(); S.handle = handle || null; S.filePath = path || null; S.fileLabel = String(where).replace(/ \(받은 파일 폴더\)$/, '').split(/[\\/]/).pop(); updateTitle(); }
+  if (kind === 'json'){ if (S.pendingHash){ S.srcHash = S.pendingHash; S.pendingHash = null; } S.dirty = false; S.savedAt = fmtClock(); S.handle = handle || null; S.filePath = path || null; S.fileLabel = String(where).replace(/ \(받은 파일 폴더\)$/, '').split(/[\\/]/).pop(); updateTitle(); }
   log(`${kind === 'json' ? '저장함' : '내보냄'}: ${where}`); toast(`${kind === 'json' ? '저장했다' : '내보냈다'}: ${where}`);
 }
 function anchorDownload(name, blob){
@@ -3201,12 +3271,16 @@ async function saveVia(name, kind, build, opt){
 }
 function openText(txt, name, extra){
   extra = extra || {};
+  /* v1.2.5: 불러오기는 새 탭으로 연다. 손대지 않은 예시 문서 탭이면 그 자리를 쓰고, 같은 파일이 열려 있으면 그 탭으로 간다. */
+  const slot = prepareOpenTab(name, extra, txt);
+  if (slot.switched) return;
   try {
     let obj = null; try { obj = JSON.parse(txt); } catch (_) {}
     if (obj) loadDoc(obj, name);
     else { const r = fromMermaid(txt); loadDoc(r.doc, name + ' (Mermaid → wftree)'); autoLayout(r.dir === 'LR' || r.dir === 'RL' ? 'right' : 'down'); S.undo = []; }
-    S.fileLabel = obj ? name : null; S.handle = extra.handle || null; S.filePath = extra.path || null; S.dirty = !obj; S.savedAt = obj ? fmtClock() : ''; updateTitle(); scheduleAutosave();
-  } catch (err){ log(`불러오기 실패: ${name} · ${err.message}`, true); toast('불러오기 실패: ' + err.message, true); }
+    S.fileLabel = obj ? name : null; S.handle = extra.handle || null; S.filePath = extra.path || null; S.dirty = !obj; S.savedAt = obj ? fmtClock() : ''; S.srcHash = obj ? slot.hash : null; updateTitle(); scheduleAutosave();
+    if (slot.created) log(`새 문서 탭으로 열었다: ${name} (탭 ${S.tabs.length}개)`);
+  } catch (err){ if (slot.created) dropSlot(slot.prev); log(`불러오기 실패: ${name} · ${err.message}`, true); toast('불러오기 실패: ' + err.message, true); }
 }
 function preferFileInput(){
   try {
@@ -3404,7 +3478,8 @@ function gatherPdf(theme, scope){
     const iss = (S.doc.issues || []).map(i => [i.id || '', i.severity || '', i.title || '', (i.nodeIds || []).join(', '), i.status || '', i.fix || '']);
     const rel = (S.doc.releaseNotes || []).map(r => [r.date || '', r.version || '', r.requester || '', r.note || '']);
     let ov = null; if (scope === 'ov' && (S.doc.views || []).length > 1){ const a = buildOverviewScene({dir:'h'}), b = buildOverviewScene({dir:'v'}); ov = (Math.min(770 / a.w, 470 / a.h) >= Math.min(770 / b.w, 470 / b.h)) ? a : b; }
-    return {ov, pal, theme, meta:m, dp, views, iss, rel, project:m.project || '제목 없음', now:new Date(), links:Object.values(linkMap().out).reduce((a, x) => a + x.length, 0), nodes:(S.doc.nodes || []).length};
+    const rules = planRulesOf(S.doc).map(r => String(r.text || ''));
+    return {rules, ov, pal, theme, meta:m, dp, views, iss, rel, project:m.project || '제목 없음', now:new Date(), links:Object.values(linkMap().out).reduce((a, x) => a + x.length, 0), nodes:(S.doc.nodes || []).length};
   } finally { root.setAttribute('data-theme', keep); }
 }
 async function pdfBuild(M){
@@ -3433,6 +3508,21 @@ async function pdfBuild(M){
     pg.text(`이 문서(파일 하나)에 보기 ${M.views.length}개 · 칸 ${M.nodes}개 · 보기 사이 연결 ${M.links}건`, 56, y, 11, 700, P.muted); y += 14;
     M.views.forEach((v, i) => { const yy = y + i * 30; if (yy > H - 70) return; pg.rect(56, yy, 600, 24, 6, P.card, P.line, 0.8); pg.text(`${i + 1}. ${v.label}`, 68, yy + 16, 11, 700, P.ink); pg.text(kindOnly(v.label, v.kind), 340, yy + 16, 10, 400, P.muted); pg.text(`칸 ${v.stats.nodes} · 공유 ${v.stats.shared} · 연결 ${v.stats.links}`, 400, yy + 16, 10, 400, P.muted); pg.text(M.dp.design ? '' : `${v.stats.prog.done}/${v.stats.prog.denom}`, 640, yy + 16, 10.5, 700, P.ink, 'end'); });
     const d = M.now; pg.text(`만든 때 ${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`, 56, H - 36, 9, 400, P.muted);
+  }
+  // 1-2) 기획 규칙 (있을 때만, 표지 다음 쪽)
+  if ((M.rules || []).length){
+    let pg = newPage('기획 규칙'), y = 64;
+    const head = () => { pg.rect(36, y - 14, 6, 22, 3, P.accent, null); pg.text('기획 규칙', 52, y + 2, 16, 700, P.ink); pg.text(`개발 내내 지킬 준수사항 ${M.rules.length}개`, 140, y + 2, 10, 400, P.muted); y += 26; };
+    head();
+    M.rules.forEach((t, i) => {
+      const lines = [].concat(...String(t || ' ').split(String.fromCharCode(10)).map(seg => pdfWrap(seg || ' ', W - 72 - 70, 12, 700)));
+      const h = lines.length * 17 + 14;
+      if (y + h > H - 40){ pg = newPage('기획 규칙 (이어서)'); y = 64; head(); }
+      pg.rect(36, y, W - 72, h, 8, P.accentSoft || P.card, P.accent, 1.2);
+      pg.text(`${i + 1}.`, 52, y + 21, 12, 700, P.accent);
+      lines.forEach((l, j) => pg.text(l, 78, y + 21 + j * 17, 12, 700, P.ink));
+      y += h + 8;
+    });
   }
   if (M.ov){
     const pg = newPage('전체 보기'); pg.rect(30, 46, W - 60, H - 46 - 38, 10, M.ov.bg, P.line, 0.8); const k = pdfDrawScene(pg, M.ov, 36, 50, W - 72, H - 50 - 44);
@@ -3499,9 +3589,9 @@ function viewOnlyHTML(scope){
   const rel = (S.doc.releaseNotes || []).length ? `<section><h2>개정이력</h2>${tbl(['날짜', '판', '요청', '내용'], S.doc.releaseNotes.map(r => [r.date || '', r.version || '', r.requester || '', r.note || '']))}</section>` : '';
   const ff = (w, b) => `@font-face{font-family:'Noto Sans KR';font-weight:${w};font-style:normal;src:url(data:font/woff;base64,${b}) format('woff')}`;
   const th = t => `html[data-theme=${t}]{--bg:${cssv[t].bg};--ink:${cssv[t].ink};--ink2:${cssv[t].ink2};--muted:${cssv[t].muted};--line:${cssv[t].line};--card:${cssv[t].card};--accent:${cssv[t].accent};--soft:${cssv[t].soft};--canvas:${cssv[t].canvas}}`;
-  const css = `${ff(400, HTMLFONT.reg)}${ff(700, HTMLFONT.bold)}${th('dark')}${th('light')}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:${FONT};font-size:14px;display:grid;grid-template-columns:260px 1fr;min-height:100vh}nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:18px 14px;border-right:1px solid var(--line);background:var(--card)}nav h1{font-size:15px;margin:0 0 4px}nav p{margin:0 0 10px;color:var(--muted);font-size:12px;line-height:1.5}nav a{display:block;margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}nav a:hover{border-color:var(--accent)}nav a small{display:block;color:var(--muted);font-size:11px;margin-top:2px}nav .root{padding:10px;border:1px solid var(--accent);border-radius:10px;margin-bottom:8px}nav .root b{font-size:14px}.kids{margin-left:10px;border-left:2px solid var(--line);padding-left:8px}button.tg{margin-top:10px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font-family:inherit;cursor:pointer}main{padding:22px 26px;min-width:0}section{margin-bottom:30px}h2{font-size:16px;margin:0 0 10px}h2 small{color:var(--muted);font-weight:400;font-size:12px;margin-left:6px}.fig{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--canvas)}.fig svg{display:block;max-width:none}html[data-theme=dark] .f-light,html[data-theme=light] .f-dark{display:none}svg a{cursor:pointer}svg .ovhit{cursor:pointer}svg .ovhit:hover{fill:var(--accent);fill-opacity:.12}svg rect:target{stroke:#f59e0b!important;stroke-width:4!important}${HTML_FOCUS_CSS}details{margin-top:10px}summary{cursor:pointer;color:var(--muted)}table{border-collapse:collapse;width:100%;margin-top:8px;font-size:12.5px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:700}footer{color:var(--muted);font-size:12px;margin-top:20px}@media(max-width:800px){body{grid-template-columns:1fr}nav{position:static;height:auto}}`;
+  const css = `${ff(400, HTMLFONT.reg)}${ff(700, HTMLFONT.bold)}${th('dark')}${th('light')}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:${FONT};font-size:14px;display:grid;grid-template-columns:260px 1fr;min-height:100vh}nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:18px 14px;border-right:1px solid var(--line);background:var(--card)}nav h1{font-size:15px;margin:0 0 4px}nav p{margin:0 0 10px;color:var(--muted);font-size:12px;line-height:1.5}nav a{display:block;margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}nav a:hover{border-color:var(--accent)}nav a small{display:block;color:var(--muted);font-size:11px;margin-top:2px}nav .root{padding:10px;border:1px solid var(--accent);border-radius:10px;margin-bottom:8px}nav .root b{font-size:14px}.kids{margin-left:10px;border-left:2px solid var(--line);padding-left:8px}button.tg{margin-top:10px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font-family:inherit;cursor:pointer}main{padding:22px 26px;min-width:0}section{margin-bottom:30px}h2{font-size:16px;margin:0 0 10px}h2 small{color:var(--muted);font-weight:400;font-size:12px;margin-left:6px}.fig{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--canvas)}.fig svg{display:block;max-width:none}html[data-theme=dark] .f-light,html[data-theme=light] .f-dark{display:none}svg a{cursor:pointer}svg .ovhit{cursor:pointer}svg .ovhit:hover{fill:var(--accent);fill-opacity:.12}svg rect:target{stroke:#f59e0b!important;stroke-width:4!important}${HTML_FOCUS_CSS}section.planrules{border:2px solid var(--accent);border-radius:12px;padding:14px 18px;background:var(--soft)}section.planrules ol{margin:0;padding-left:22px}section.planrules li{margin:5px 0;line-height:1.55;font-weight:700;color:var(--ink)}@media print{section.planrules{break-inside:avoid}}details{margin-top:10px}summary{cursor:pointer;color:var(--muted)}table{border-collapse:collapse;width:100%;margin-top:8px;font-size:12.5px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:700}footer{color:var(--muted);font-size:12px;margin-top:20px}@media(max-width:800px){body{grid-template-columns:1fr}nav{position:static;height:auto}}`;
   const js = `(function(){var r=document.documentElement,b=document.getElementById('tg');function s(t){r.setAttribute('data-theme',t);b.textContent=t==='dark'?'라이트로 보기':'다크로 보기'}s(r.getAttribute('data-theme'));b.onclick=function(){s(r.getAttribute('data-theme')==='dark'?'light':'dark')}})();` + HTML_FOCUS_JS;
-  return `<!DOCTYPE html><html lang="ko" data-theme="${S.theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'"><title>${xesc(m.project || '워크플로우')} — 보기 전용</title><style>${css}</style></head><body data-viewonly="1"><nav><div class="root"><b>${xesc(m.project || '워크플로우')}</b><p>${xesc([m.version, m.date, m.stage === '확정' ? '확정' : '초안'].filter(Boolean).join(' · '))}<br>${xesc(prog)}<br>보기 ${S.doc.views.length} · 보기 간 연결 ${linkTotal}</p></div><div class="kids">${withOv ? '<a href="#v-all"><b>전체 보기</b><small>보기 전체를 한 화면에</small></a>' : ''}${nav}</div><button class="tg" id="tg" type="button">테마 바꾸기</button></nav><main>${secs}${iss}${rel}<footer>워크플로우 트리 제작기에서 내보낸 보기 전용 파일입니다. 편집은 .wftree.json을 앱에서 열어서 합니다. 선·점선·칸을 누르면 양 끝이 강조되고, 바탕이나 Esc로 돌아옵니다. 전체 보기에서 칸을 두 번 누르거나 '이 보기로 가기'로 이동합니다.</footer></main><script>${js}<\/script></body></html>`;
+  return `<!DOCTYPE html><html lang="ko" data-theme="${S.theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'"><title>${xesc(m.project || '워크플로우')} — 보기 전용</title><style>${css}</style></head><body data-viewonly="1"><nav><div class="root"><b>${xesc(m.project || '워크플로우')}</b><p>${xesc([m.version, m.date, m.stage === '확정' ? '확정' : '초안'].filter(Boolean).join(' · '))}<br>${xesc(prog)}<br>보기 ${S.doc.views.length} · 보기 간 연결 ${linkTotal}</p></div><div class="kids">${planRulesOf(S.doc).length ? `<a href="#planRules"><b>기획 규칙</b><small>준수사항 ${planRulesOf(S.doc).length}개</small></a>` : ''}${withOv ? '<a href="#v-all"><b>전체 보기</b><small>보기 전체를 한 화면에</small></a>' : ''}${nav}</div><button class="tg" id="tg" type="button">테마 바꾸기</button></nav><main>${planRulesExportHTML(S.doc)}${secs}${iss}${rel}<footer>워크플로우 트리 제작기에서 내보낸 보기 전용 파일입니다. 편집은 .wftree.json을 앱에서 열어서 합니다. 선·점선·칸을 누르면 양 끝이 강조되고, 바탕이나 Esc로 돌아옵니다. 전체 보기에서 칸을 두 번 누르거나 '이 보기로 가기'로 이동합니다.</footer></main><script>${js}<\/script></body></html>`;
 }
 
 /* ---------- 내보내기 ---------- */
@@ -3528,6 +3618,7 @@ function saveDoc(as){
   secureThen(as ? 'JSON 다른 이름으로 저장' : 'JSON 저장', masked => {
     const iw = integrity(); if (iw.length) log(`규칙 경고 ${iw.length}건이 있지만 저장한다`, true);
     const txt = JSON.stringify(masked || S.doc, null, 2) + '\n';
+    S.pendingHash = masked ? null : textHash(txt);
     saveVia(baseName() + '.wftree.json', 'json', async () => new Blob([txt], {type:'application/json'}), {as:!!as});
   });
 }
@@ -3543,7 +3634,10 @@ function initHost(){
   if (!HOST) return;
   document.documentElement.setAttribute('data-host', '1');
   HOST.onMenu((cmd, arg) => {
-    if (cmd === 'new') newDoc();
+    if (cmd === 'new') newTab();
+    else if (cmd === 'closeTab') closeTab(S.tabId);
+    else if (cmd === 'nextTab') cycleTab(1);
+    else if (cmd === 'prevTab') cycleTab(-1);
     else if (cmd === 'open') openDoc();
     else if (cmd === 'open-result') openText(arg.text, arg.name, {path:arg.path});
     else if (cmd === 'save') saveDoc(false);
@@ -3898,7 +3992,356 @@ function onOverviewUp(d){
 const HTML_FOCUS_CSS = `.fig{position:relative}svg.focusing .keep{opacity:1}svg.focusing :not(.hi):not(.hit):not(.keep):not(.focustag):not(.ovhit){opacity:.2}svg.focusing a:has(.hi),svg.focusing .hi,svg.focusing .hi *{opacity:1}svg.focusing .ovhit{opacity:0}svg.focusing .ovhit.hi{opacity:1;fill:var(--accent);fill-opacity:.1;stroke:var(--accent);stroke-width:3}svg .hit{pointer-events:stroke;cursor:pointer;fill:none;stroke:transparent;stroke-width:12}svg [data-br],svg [data-eid],svg [data-mk^="e:"]{cursor:pointer}.focustip{position:sticky;top:8px;z-index:5;margin:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--card);border:1px solid var(--accent);border-radius:10px;padding:6px 10px;font-size:12px;color:var(--ink);box-shadow:0 2px 8px #0003}.focustip b{color:var(--accent)}.focustip button,.focustip a{height:24px;padding:0 8px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--ink);font:inherit;font-size:11px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}`;
 const HTML_FOCUS_JS = `(function(){function hiSet(svg,f){var H={};function add(k){H[k]=1}var mk=[].slice.call(svg.querySelectorAll('[data-mk],[data-br],[data-eid],.ovhit'));function allBr(){var s={},o=[];mk.forEach(function(el){var k=el.getAttribute('data-br');if(k&&!s[k]){s[k]=1;o.push(k)}});return o}if(f.t==='br'){add('br:'+f.key);var p=f.key.split('|');if(p.length>=5){add('n:'+p[1]+':'+p[2]);add('n:'+p[3]+':'+p[4])}}else if(f.t==='e'){add('e:'+f.view+':'+f.id);add('n:'+f.view+':'+f.from);add('n:'+f.view+':'+f.to)}else if(f.t==='n'){add('n:'+f.v+':'+f.n);mk.forEach(function(el){var eid=el.getAttribute('data-eid'),v=el.getAttribute('data-view');if(eid&&v===f.v&&(el.getAttribute('data-from')===f.n||el.getAttribute('data-to')===f.n)){add('e:'+v+':'+eid);add('n:'+v+':'+el.getAttribute('data-from'));add('n:'+v+':'+el.getAttribute('data-to'))}var br=el.getAttribute('data-br');if(br){var q=br.split('|');if((q[1]===f.v&&q[2]===f.n)||(q[3]===f.v&&q[4]===f.n)){add('br:'+br);add('n:'+q[1]+':'+q[2]);add('n:'+q[3]+':'+q[4])}}})}return H}function apply(svg,H){svg.classList.add('focusing');[].slice.call(svg.querySelectorAll('[data-mk],[data-br],[data-eid],.ovhit')).forEach(function(el){var mk=el.getAttribute('data-mk')||'',ok=H[mk];if(el.getAttribute('data-br')&&H['br:'+el.getAttribute('data-br')])ok=1;if(el.getAttribute('data-eid')&&H['e:'+el.getAttribute('data-view')+':'+el.getAttribute('data-eid')])ok=1;if(el.classList.contains('ovhit')&&el.getAttribute('data-n')&&H['n:'+el.getAttribute('data-v')+':'+el.getAttribute('data-n')])ok=1;el.classList.toggle('hi',!!ok)})}function tip(svg,html){var fig=svg.closest('.fig')||svg.parentNode,t=fig.querySelector('.focustip');if(!t){t=document.createElement('div');t.className='focustip';fig.insertBefore(t,fig.firstChild)}t.innerHTML=html}function clear(svg){svg.classList.remove('focusing');[].slice.call(svg.querySelectorAll('.hi')).forEach(function(el){el.classList.remove('hi')});var t=svg.closest('.fig')&&svg.closest('.fig').querySelector('.focustip');if(t)t.remove()}function goHref(a){if(!a)return;var h=a.getAttribute('href');if(h)location.hash=h.slice(1)[0]==='#'?h.slice(1):h.replace(/^#/,'')}[].slice.call(document.querySelectorAll('.fig svg')).forEach(function(svg){var last=null;svg.addEventListener('click',function(ev){var br=ev.target.closest('[data-br]'),eh=ev.target.closest('[data-eid]'),oh=ev.target.closest('.ovhit');if(br){ev.preventDefault();ev.stopPropagation();var key=br.getAttribute('data-br'),p=key.split('|');apply(svg,hiSet(svg,{t:'br',key:key}));tip(svg,'<b>'+(p[0]==='share'?'공유 점선':'보기 사이 연결')+'</b><span>'+key.split('|').join(' · ')+'</span>'+(p.length>=5?'<a href="#v-'+p[1]+'">'+p[1]+'로 가기</a><a href="#v-'+p[3]+'">'+p[3]+'로 가기</a>':'')+'<button type="button" data-x="1">닫기</button>');last=null;return}if(eh){ev.preventDefault();ev.stopPropagation();var f={t:'e',id:eh.getAttribute('data-eid'),view:eh.getAttribute('data-view'),from:eh.getAttribute('data-from'),to:eh.getAttribute('data-to')};apply(svg,hiSet(svg,f));tip(svg,'<b>선</b><span>'+f.from+' → '+f.to+'</span><button type="button" data-x="1">닫기</button>');last=null;return}if(oh&&oh.getAttribute('data-n')){var id=oh.getAttribute('data-v')+'|'+oh.getAttribute('data-n'),now=Date.now();if(last&&last.id===id&&now-last.t<450){last=null;return}ev.preventDefault();ev.stopPropagation();last={id:id,t:now};var v=oh.getAttribute('data-v'),n=oh.getAttribute('data-n'),a=oh.closest('a'),href=a&&a.getAttribute('href');apply(svg,hiSet(svg,{t:'n',v:v,n:n}));tip(svg,'<b>칸</b><span>'+n+'</span>'+(href?'<a href="'+href+'">이 보기로 가기</a>':'')+'<button type="button" data-x="1">닫기</button>');return}if(!ev.target.closest('a')&&!ev.target.closest('.focustip')){clear(svg);last=null}});svg.addEventListener('dblclick',function(ev){var oh=ev.target.closest('.ovhit');if(oh&&oh.closest('a')){ev.preventDefault();location.hash=oh.closest('a').getAttribute('href').replace(/^#/,'')}})});document.addEventListener('click',function(ev){var x=ev.target.closest('.focustip [data-x]');if(!x)return;var fig=x.closest('.fig');if(fig){var s=fig.querySelector('svg');if(s)clear(s)}});document.addEventListener('keydown',function(ev){if(ev.key==='Escape')[].slice.call(document.querySelectorAll('svg.focusing')).forEach(clear)})})();`;
 
-window.__wf = { buildOverviewScene, sceneCanvas, sceneSVG, enterOverview, get ov(){ return S.ov; }, get focus(){ return S.focus; }, get dirty(){ return S.dirty; }, get fileLabel(){ return S.fileLabel; }, get lastPdf(){ return S.lastPdf; }, jumpTo, linkPills, viewOnlyHTML, buildScene, get doc(){ return S.doc; }, get viewId(){ return S.viewId; }, get sel(){ return S.sel; }, get cam(){ return cam(); }, get undoLen(){ return S.undo.length; }, integrity, view:() => view(), eff:id => eff(placeOf(id)), scanDoc:d => scanDoc(d || S.doc), get runs(){ return S.runs; }, get flt(){ return S.flt; }, get lastScene(){ return S.lastScene; }, get multi(){ return Array.from(S.multi); }, overlaps:vid => overlaps(vid), toMermaid:() => toMermaid(view()), buildSVG:() => sceneSVG(buildScene(view()), 1), get colorBy(){ return S.colorBy; }, setColorBy:(m, p)=>setColorBy(m, p !== false), statusKey, nodePaint, viewStatusCounts, cssVar, statusOf, get build(){ return APP_BUILD; }, showUpdateBar:() => { const b = $('#updBar'); if (b) b.hidden = false; }, get chrome(){ return S.chrome; }, startTitleEdit, startDescEdit, startBodyEdit, startAnnEdit, startGroupTitleEdit, startEdgeLabelEdit, startViewTitleEdit, startInlineEdit, applyChrome, saveChrome, loadChrome, get pinch(){ return !!S.pinch; }, get ptrCount(){ return S.ptrs.size; }, syncChrome, togglePanel, closeDrawers, isTouchUi, isCompactLayout, idbGet:() => idbOp('readonly', st => st.get('auto')) };
+/* ===== 확장 F (v1.2.5): 문서 탭 · 기획 규칙 메모 ===== */
+
+/* ---------- 문서 탭 ----------
+   활성 탭의 상태는 늘 S에 있다. 쉬고 있는 탭은 S.tabs[i].st 에 같은 이름의 값을 따로 들고 있다.
+   탭마다 따로: doc, viewId, 보기별 카메라(cams), 선택(sel·multi), 실행취소/다시(undo·redo), dirty, 파일 이름·경로·핸들. */
+const TAB_KEYS = ['doc', 'viewId', 'sel', 'cams', 'undo', 'redo', 'dirty', 'fileLabel', 'handle', 'filePath', 'savedAt', 'back', 'ov', 'focus', 'sim', 'runs', 'srcHash'];
+let TAB_SEQ = 1;
+function tabsInit(){ if (!Array.isArray(S.tabs) || !S.tabs.length){ S.tabs = [{id:'t' + TAB_SEQ++}]; S.tabId = S.tabs[0].id; } }
+const tabRec = id => (S.tabs || []).find(t => t.id === id);
+const tabIndex = id => (S.tabs || []).findIndex(t => t.id === id);
+function blankTabState(doc){
+  return {doc, viewId:(doc && doc.views && doc.views[0] || {}).id, sel:null, multi:[], cams:{}, undo:[], redo:[], dirty:false, fileLabel:null, handle:null, filePath:null, savedAt:'', back:[], ov:false, focus:null, sim:null, runs:[], srcHash:null};
+}
+function stashActive(){
+  tabsInit();
+  const t = tabRec(S.tabId); if (!t) return;
+  const st = {};
+  for (const k of TAB_KEYS) st[k] = S[k];
+  st.multi = Array.from(S.multi);
+  t.st = st;
+}
+function unstash(t){
+  const st = t.st || blankTabState(S.doc);
+  for (const k of TAB_KEYS) S[k] = st[k];
+  if (!Array.isArray(S.undo)) S.undo = []; if (!Array.isArray(S.redo)) S.redo = []; if (!S.cams) S.cams = {}; if (!Array.isArray(S.back)) S.back = []; if (!Array.isArray(S.runs)) S.runs = [];
+  S.multi.clear(); (st.multi || []).forEach(x => S.multi.add(x));
+  t.st = null; S.tabId = t.id;
+}
+/* 탭을 바꾸기 전에 그 자리에서 고치던 글을 반영하고 떠 있는 메뉴를 닫는다. */
+function settleBeforeTabChange(){
+  const a = document.activeElement; if (a && a !== document.body && /^(input|textarea|select)$/i.test(a.tagName)) a.blur();
+  S.textEdit = null; S.drag = null; S.focus = null;
+  try { closePop(); } catch (_) {}
+  const em = $('#exportMenu'); if (em) em.hidden = true;
+}
+function afterTabChange(msg){
+  S.rev++; S.ovScene = null; S.blockViewClick = null;
+  if (S.doc && !S.doc.views.some(v => v.id === S.viewId)) S.viewId = (S.doc.views[0] || {}).id;
+  if (S.sel && !selExists()) S.sel = null;
+  renderAll(); updateTitle(); applyCam(); renderDocTabs(); renderTabs();
+  if (msg) log(msg);
+  scheduleAutosave();
+  const on = $('#docTabList .dtab.on'); if (on && on.scrollIntoView) try { on.scrollIntoView({block:'nearest', inline:'nearest'}); } catch (_) {}
+}
+function switchTab(id){
+  tabsInit();
+  if (id === S.tabId || !tabRec(id)) return false;
+  settleBeforeTabChange();
+  stashActive();
+  unstash(tabRec(id));
+  afterTabChange(`문서 탭 전환: ${tabTitleOf(S.doc)}`);
+  return true;
+}
+function cycleTab(step){
+  tabsInit(); if (S.tabs.length < 2) return;
+  const i = tabIndex(S.tabId), n = S.tabs.length;
+  switchTab(S.tabs[((i + step) % n + n) % n].id);
+}
+function blankDoc(){
+  return {format:'wftree', version:1, meta:{project:'새 워크플로우', version:'v1', date:new Date().toISOString().slice(0, 10), defaultView:'flow', docKind:'run'}, nodes:[], views:[{id:'flow', type:'흐름도', title:'흐름도', nodes:[], edges:[]}], issues:[]};
+}
+/* 빈 탭 자리를 만들고 활성으로 한다. 내용은 부르는 쪽이 loadDoc으로 채운다. */
+function openTabSlot(){
+  tabsInit(); settleBeforeTabChange(); stashActive();
+  const t = {id:'t' + TAB_SEQ++, st:null};
+  S.tabs.push(t); S.tabId = t.id;
+  S.runs = []; S.srcHash = null;
+  return t;
+}
+function newTab(){
+  const prev = S.tabId;
+  openTabSlot();
+  try { loadDoc(blankDoc(), '새 문서'); }
+  catch (e){ dropSlot(prev); throw e; }
+  S.runs = []; S.srcHash = null;
+  afterTabChange('새 문서 탭을 열었다');
+}
+/* 불러오기에 실패했을 때 막 만든 빈 자리를 지우고 앞 탭으로 돌아간다. */
+function dropSlot(prevId){
+  const i = tabIndex(S.tabId); if (i >= 0) S.tabs.splice(i, 1);
+  const p = tabRec(prevId) || S.tabs[0]; if (p && p.st) unstash(p); else if (p) S.tabId = p.id;
+  renderAll(); updateTitle(); renderDocTabs(); renderTabs();
+}
+/* 지금 탭을 그 자리에서 바꿔도 되는가: 손대지 않은 예시 문서(또는 손대지 않은 새 문서) */
+function activeTabReplaceable(){
+  return !S.dirty && !S.fileLabel && !S.filePath && !S.handle && !(S.undo || []).length && !(S.redo || []).length;
+}
+function textHash(s){ let h = 2166136261 >>> 0; s = String(s || ''); for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return s.length + ':' + h.toString(16); }
+/* 같은 파일이 이미 열린 탭을 찾는다. 경로(Electron)가 같거나, 파일 이름과 읽은 내용이 같으면 같은 파일로 본다. */
+function findOpenTab(name, extra, hash){
+  tabsInit();
+  for (const t of S.tabs){
+    const st = t.id === S.tabId ? S : (t.st || {});
+    if (extra && extra.path && st.filePath && st.filePath === extra.path) return t.id;
+    if (!(extra && extra.path) && st.fileLabel && st.fileLabel === name && st.srcHash && st.srcHash === hash) return t.id;
+  }
+  return null;
+}
+/* openText가 불러오기 전에 부른다. 'switched' 이면 이미 열린 탭으로 옮겼으니 더 하지 않는다. */
+function prepareOpenTab(name, extra, txt){
+  const hash = textHash(txt);
+  const hit = findOpenTab(name, extra, hash);
+  if (hit){
+    if (hit !== S.tabId) switchTab(hit);
+    toast(`이미 열려 있는 탭으로 옮겼다: ${name}`);
+    log(`이미 열린 파일이라 그 탭으로 이동: ${name}`);
+    return {switched:true, hash};
+  }
+  if (activeTabReplaceable()) return {switched:false, created:false, hash};
+  const prev = S.tabId; openTabSlot();
+  return {switched:false, created:true, prev, hash};
+}
+function anyDirty(){
+  tabsInit();
+  return S.tabs.some(t => t.id === S.tabId ? !!S.dirty : !!(t.st && t.st.dirty));
+}
+function otherTabsDirty(){ tabsInit(); return S.tabs.some(t => t.id !== S.tabId && t.st && t.st.dirty); }
+function tabTitleOf(doc){ return String(((doc || {}).meta || {}).project || '제목 없음'); }
+function closeTab(id, force){
+  tabsInit(); id = id || S.tabId;
+  const t = tabRec(id); if (!t) return;
+  const st = id === S.tabId ? S : (t.st || {});
+  if (st.dirty && !force){
+    const nm = tabTitleOf(st.doc);
+    modal('저장하지 않은 문서', `<p><b>${esc(nm)}</b>에 파일로 저장하지 않은 변경이 있다.</p><p>닫으면 이 탭의 변경과 실행취소 기록이 사라진다. 다른 탭은 그대로다.</p>`,
+      [{label:'취소', id:'tabCloseCancel'}, {label:'저장하지 않고 닫기', id:'tabCloseOk', primary:true, fn:() => closeTab(id, true)}]);
+    return;
+  }
+  settleBeforeTabChange();
+  const nm = tabTitleOf(st.doc);
+  if (S.tabs.length === 1){
+    /* 마지막 탭: 빈 새 문서 탭 하나를 남긴다 */
+    S.tabs = [{id:'t' + TAB_SEQ++}]; S.tabId = S.tabs[0].id;
+    loadDoc(blankDoc(), '새 문서'); S.runs = []; S.srcHash = null;
+    afterTabChange(`문서 탭 닫음: ${nm} · 빈 새 문서를 열었다`);
+    return;
+  }
+  const i = tabIndex(id);
+  if (id === S.tabId){
+    S.tabs.splice(i, 1);
+    const next = S.tabs[Math.min(i, S.tabs.length - 1)];
+    unstash(next);
+  } else S.tabs.splice(i, 1);
+  afterTabChange(`문서 탭 닫음: ${nm}`);
+}
+function renameTab(id){
+  if (id && id !== S.tabId) switchTab(id);
+  const hold = $(`#docTabList .dtab[data-tabid="${S.tabId}"] .dt-name`); if (!hold) return;
+  const m = S.doc.meta || {};
+  startInlineEdit({key:'tabname:' + S.tabId, hold, value:m.project || '', aria:'문서 이름', cls:'inline-edit dt-edit',
+    commit:val => { const v = String(val).trim(); if (!v){ renderDocTabs(); return; } mutate(`문서 이름: ${v}`, () => { S.doc.meta = S.doc.meta || {}; S.doc.meta.project = v; }); }});
+  const inp = $('#inlineEdit'); if (!inp) return;
+  const later = () => setTimeout(() => { if (!S.textEdit || !/^tabname:/.test(S.textEdit.key)) renderDocTabs(); }, 0);
+  inp.addEventListener('blur', later); inp.addEventListener('keydown', e => { if (e.key === 'Escape') later(); });
+  ['pointerdown', 'click', 'dblclick'].forEach(t => inp.addEventListener(t, e => e.stopPropagation()));
+}
+function renderDocTabs(){
+  const box = $('#docTabList'); if (!box || !S.doc) return;
+  if (S.textEdit && /^tabname:/.test(S.textEdit.key)) return;
+  tabsInit();
+  box.innerHTML = S.tabs.map(t => {
+    const on = t.id === S.tabId, st = on ? S : (t.st || {}), nm = tabTitleOf(st.doc), dirty = !!st.dirty;
+    const tip = nm + (st.fileLabel ? ` · 파일: ${st.filePath || st.fileLabel}` : ' · 파일로 저장 전') + (dirty ? ' · 저장 안 됨' : '');
+    return `<div class="dtab${on ? ' on' : ''}${dirty ? ' dirty' : ''}" role="tab" aria-selected="${on}" tabindex="${on ? 0 : -1}" data-tabid="${esc(t.id)}" title="${esc(tip)}"><span class="dt-badge" aria-hidden="true">WF</span><span class="dt-name">${esc(nm)}</span>${dirty ? '<span class="dt-dirty" aria-label="저장 안 됨">●</span>' : ''}<button type="button" class="dt-x" data-close="${esc(t.id)}" aria-label="탭 닫기" title="탭 닫기">×</button></div>`;
+  }).join('');
+}
+function tabMenu(id, x, y){
+  popMenu(x, y, [{key:'rename', label:'이름 바꾸기'}, {key:'close', label:'닫기'}, {key:'new', label:'새 탭'}], pick => {
+    if (pick === 'rename') renameTab(id);
+    else if (pick === 'close') closeTab(id);
+    else if (pick === 'new') newTab();
+  }, '문서 탭');
+}
+function bindTabs(){
+  const bar = $('#docTabs'); if (!bar) return;
+  tabsInit();
+  let hold = null, held = false;
+  const clearHold_ = () => { if (hold){ clearTimeout(hold); hold = null; } };
+  bar.addEventListener('pointerdown', e => {
+    held = false; clearHold_();
+    const tb = e.target.closest('.dtab'); if (!tb || e.target.closest('.dt-x') || e.target.closest('.inline-edit')) return;
+    if (e.pointerType === 'touch' || e.pointerType === 'pen'){
+      const x = e.clientX, y = e.clientY, id = tb.dataset.tabid;
+      hold = setTimeout(() => { hold = null; held = true; tabMenu(id, x, y + 8); }, 550);
+    }
+  });
+  bar.addEventListener('pointermove', e => { if (hold && (Math.abs(e.movementX) + Math.abs(e.movementY) > 6)) clearHold_(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => bar.addEventListener(t, clearHold_));
+  bar.addEventListener('click', e => {
+    if (e.target.closest('.inline-edit, .dt-edit')) return;
+    const x = e.target.closest('.dt-x'); if (x){ e.stopPropagation(); closeTab(x.dataset.close); return; }
+    if (e.target.closest('#docTabAdd')){ newTab(); return; }
+    const tb = e.target.closest('.dtab'); if (!tb) return;
+    if (held){ held = false; return; }
+    switchTab(tb.dataset.tabid);
+  });
+  bar.addEventListener('auxclick', e => { if (e.button !== 1) return; const tb = e.target.closest('.dtab'); if (tb){ e.preventDefault(); closeTab(tb.dataset.tabid); } });
+  bar.addEventListener('dblclick', e => { const tb = e.target.closest('.dtab'); if (!tb || e.target.closest('.dt-x, .inline-edit')) return; e.preventDefault(); renameTab(tb.dataset.tabid); });
+  bar.addEventListener('contextmenu', e => { const tb = e.target.closest('.dtab'); if (!tb) return; e.preventDefault(); tabMenu(tb.dataset.tabid, e.clientX, e.clientY); });
+  bar.addEventListener('keydown', e => {
+    const tb = e.target.closest && e.target.closest('.dtab'); if (!tb || e.target.closest('.inline-edit')) return;
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); switchTab(tb.dataset.tabid); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); cycleTab(e.key === 'ArrowRight' ? 1 : -1); const on = $('#docTabList .dtab.on'); if (on) on.focus(); }
+  });
+  /* 다른 탭에 저장 안 한 문서가 있으면 창을 닫을 때 묻는다(활성 탭은 원래 처리). */
+  window.addEventListener('beforeunload', e => { if (document.documentElement.getAttribute('data-progress') === '1') return; if (!HOST && !S.dirty && otherTabsDirty()){ e.preventDefault(); e.returnValue = ''; } });
+}
+/* 키: Ctrl+Tab / Ctrl+Shift+Tab 전환, Ctrl+W 닫기(Electron에서만 — 브라우저는 자기 탭을 닫는다). 처리했으면 true */
+function tabKey(e){
+  if (!(e.ctrlKey || e.metaKey) || e.altKey) return false;
+  if (e.key === 'Tab'){ e.preventDefault(); cycleTab(e.shiftKey ? -1 : 1); return true; }
+  if (HOST && !e.shiftKey && (e.key === 'w' || e.key === 'W')){ e.preventDefault(); closeTab(S.tabId); return true; }
+  return false;
+}
+/* ---------- 자동 저장: 열린 탭 전체 + 활성 탭 ----------
+   형식(확장): {doc, viewId, savedAt, tabs:[{id, doc?, viewId, fileLabel, filePath, dirty, savedAt, srcHash}], active}
+   doc·viewId는 활성 탭 것이다(옛 판·옛 시험과 호환). 활성 탭 항목에는 doc을 다시 넣지 않는다. */
+function tabsPayload(){
+  tabsInit();
+  const tabs = S.tabs.map(t => {
+    const on = t.id === S.tabId, st = on ? S : (t.st || {});
+    const o = {id:t.id, viewId:st.viewId || null, fileLabel:st.fileLabel || null, filePath:st.filePath || null, dirty:!!st.dirty, savedAt:st.savedAt || '', srcHash:st.srcHash || null};
+    if (!on) o.doc = st.doc;
+    return o;
+  });
+  return {tabs, active:tabIndex(S.tabId)};
+}
+function restoreTabs(a){
+  if (!a || !Array.isArray(a.tabs) || !a.tabs.length){ tabsInit(); return 1; }
+  const act = Math.max(0, Math.min(a.tabs.length - 1, num(a.active, 0)));
+  const list = [];
+  a.tabs.forEach((s, i) => {
+    const id = 't' + TAB_SEQ++;
+    if (i === act){
+      S.fileLabel = s.fileLabel || null; S.filePath = s.filePath || null; S.savedAt = s.savedAt || ''; S.srcHash = s.srcHash || null;
+      list.push({id}); S.tabId = id; return;
+    }
+    if (!s || !s.doc) return;
+    let doc;
+    try { doc = normalize(s.doc).doc; } catch (e){ log('자동 저장본의 탭 하나를 읽지 못했다: ' + e.message, true); return; }
+    if (!Array.isArray(doc.views) || !doc.views.length) doc.views = [{id:'flow', type:'흐름도', title:'흐름도', nodes:[], edges:[]}];
+    const st = blankTabState(doc);
+    if (s.viewId && doc.views.some(v => v.id === s.viewId)) st.viewId = s.viewId;
+    else { const dv = (doc.meta || {}).defaultView; if (doc.views.some(v => v.id === dv)) st.viewId = dv; }
+    st.fileLabel = s.fileLabel || null; st.filePath = s.filePath || null; st.dirty = !!s.dirty; st.savedAt = s.savedAt || ''; st.srcHash = s.srcHash || null;
+    list.push({id, st});
+  });
+  S.tabs = list;
+  if (!tabRec(S.tabId)){ S.tabs.unshift({id:S.tabId}); }
+  renderDocTabs();
+  return S.tabs.length;
+}
+
+/* ---------- 기획 규칙 메모 (doc.meta.planRules = [{id, text}]) ----------
+   옛 문서에는 이 키가 없다. 읽을 때는 빈 목록으로 보고, 파일에는 사용자가 처음 규칙을 넣을 때 생긴다. */
+function planRulesOf(doc){
+  const m = ((doc || S.doc) || {}).meta || {};
+  return Array.isArray(m.planRules) ? m.planRules.filter(r => isObj(r)) : [];
+}
+function normPlanRules(doc){
+  const m = isObj(doc.meta) ? doc.meta : null; if (!m || !('planRules' in m)) return [];
+  const warns = [];
+  if (!Array.isArray(m.planRules)){ warns.push('meta.planRules가 목록이 아니어서 빈 목록으로 읽었다'); m.planRules = []; return warns; }
+  const used = new Set();
+  m.planRules = m.planRules.map((r, i) => {
+    if (typeof r === 'string') r = {text:r};
+    if (!isObj(r)) return null;
+    const o = Object.assign({}, r);
+    o.text = o.text == null ? '' : String(o.text);
+    if (!o.id || typeof o.id !== 'string' || used.has(o.id)){ let k = i + 1; while (used.has('PR' + k)) k++; o.id = 'PR' + k; }
+    used.add(o.id);
+    return o;
+  }).filter(Boolean);
+  return warns;
+}
+function planRuleWarnings(doc){
+  const w = [], m = (doc || {}).meta || {};
+  if (!('planRules' in m)) return w;
+  if (!Array.isArray(m.planRules)){ w.push('기획 규칙(meta.planRules)이 목록이 아니다'); return w; }
+  const seen = new Set();
+  m.planRules.forEach((r, i) => {
+    if (!isObj(r)){ w.push(`기획 규칙 ${i + 1}번이 {id, text} 형식이 아니다`); return; }
+    if (!r.id) w.push(`기획 규칙 ${i + 1}번에 id가 없다`);
+    else if (seen.has(r.id)) w.push(`기획 규칙 id ${r.id}가 겹친다`);
+    seen.add(r.id);
+    if (!String(r.text || '').trim()) w.push(`기획 규칙 ${i + 1}번(${r.id || '?'}) 글이 비었다`);
+  });
+  return w;
+}
+function planRulesHTML(){
+  const rules = planRulesOf(), iw = integrity().length;
+  const items = rules.map((r, i) => `<li class="pr-item" data-prid="${esc(r.id)}"><span class="pr-n">${i + 1}.</span><div class="pr-t" title="두 번 눌러 고치기">${esc(r.text || '') || '<em>(빈 규칙)</em>'}</div><div class="pr-ops"><button type="button" class="pr-b" data-pr-up="${esc(r.id)}" aria-label="위로"${i === 0 ? ' disabled' : ''}>↑</button><button type="button" class="pr-b" data-pr-down="${esc(r.id)}" aria-label="아래로"${i === rules.length - 1 ? ' disabled' : ''}>↓</button><button type="button" class="pr-b" data-pr-edit="${esc(r.id)}" aria-label="고치기">고침</button><button type="button" class="pr-b danger" data-pr-del="${esc(r.id)}" aria-label="삭제">삭제</button></div></li>`).join('');
+  return `<div class="prwrap"><div class="plancard" id="planRules"><div class="pr-head"><b>기획 규칙</b><span class="pr-cnt">${rules.length}</span><button type="button" class="btn sm" id="prAdd">+ 규칙 추가</button></div>`
+    + (rules.length ? `<ol class="pr-list">${items}</ol>` : '<div class="note-line pr-empty">아직 없다. 개발 내내 지킬 준수사항(초기 지시·핵심 메모)을 적어 둔다. 문서 파일 안에 함께 저장된다.</div>')
+    + `<div class="pr-hint">두 번 눌러 고친다 · Enter 줄바꿈 · 바깥을 누르거나 완료로 반영</div></div>`
+    + `<div class="pr-warn" id="prWarn">규칙 경고 ${iw}건 <span>(저장은 막지 않는다)</span> <button type="button" class="linkbtn" id="prWarnGo">보기</button></div></div>`;
+}
+function planRuleIdx(id){ return planRulesOf().findIndex(r => r.id === id); }
+function startPlanRuleEdit(id){
+  const hold = $(`#planRules .pr-item[data-prid="${CSS.escape(id)}"] .pr-t`); if (!hold) return;
+  const r = planRulesOf().find(x => x.id === id); if (!r) return;
+  hold.style.position = 'relative';
+  startInlineEdit({key:'plan:' + id, hold, value:r.text || '', multiline:true, aria:'기획 규칙 글', cls:'inline-edit pr-edit',
+    commit:val => { const k = planRuleIdx(id); if (k < 0) return renderPanel(); mutate(`기획 규칙 ${k + 1}번 수정`, () => { S.doc.meta.planRules[k].text = val; }); }});
+  const ta = $('#inlineEdit'); if (ta){ const fit_ = () => { ta.style.height = 'auto'; ta.style.height = Math.max(72, ta.scrollHeight + 2) + 'px'; }; ta.addEventListener('input', fit_); fit_(); }
+}
+function addPlanRule(text){
+  let nid = null;
+  mutate('기획 규칙 추가', () => {
+    S.doc.meta = S.doc.meta || {};
+    if (!Array.isArray(S.doc.meta.planRules)) S.doc.meta.planRules = [];
+    const used = new Set(S.doc.meta.planRules.map(r => r && r.id)); nid = nextId('PR', used);
+    S.doc.meta.planRules.push({id:nid, text:text == null ? '새 규칙' : String(text)});
+  });
+  if (text == null) startPlanRuleEdit(nid);
+  return nid;
+}
+function delPlanRule(id){ const k = planRuleIdx(id); if (k < 0) return; mutate(`기획 규칙 ${k + 1}번 삭제`, () => { S.doc.meta.planRules.splice(k, 1); }); }
+function movePlanRule(id, d){
+  const k = planRuleIdx(id), j = k + d, list = planRulesOf(); if (k < 0 || j < 0 || j >= list.length) return;
+  mutate(`기획 규칙 ${k + 1}번을 ${j + 1}번 자리로`, () => { const a = S.doc.meta.planRules; const [x] = a.splice(k, 1); a.splice(j, 0, x); });
+}
+function bindPlanRules(){
+  const pn = $('#panel'); if (!pn) return;
+  pn.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t || !t.closest('#planRules, #prWarn')) return;
+    if (t.id === 'prAdd') return addPlanRule();
+    if (t.id === 'prWarnGo') return showTab('warn');
+    if (t.dataset.prUp) return movePlanRule(t.dataset.prUp, -1);
+    if (t.dataset.prDown) return movePlanRule(t.dataset.prDown, 1);
+    if (t.dataset.prDel) return delPlanRule(t.dataset.prDel);
+    if (t.dataset.prEdit) return startPlanRuleEdit(t.dataset.prEdit);
+  });
+  pn.addEventListener('dblclick', e => {
+    const it = e.target.closest('#planRules .pr-item'); if (!it || e.target.closest('button, .inline-edit')) return;
+    e.preventDefault(); startPlanRuleEdit(it.dataset.prid);
+  });
+  pn.addEventListener('pointerup', e => {
+    if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+    const it = e.target.closest('#planRules .pr-item'); if (!it || e.target.closest('button, .inline-edit')) return;
+    if (isDoubleTap('plan:' + it.dataset.prid, e, 350)) startPlanRuleEdit(it.dataset.prid);
+  });
+}
+/* 내보내기(HTML 보기 전용)용 조각 */
+function planRulesExportHTML(doc){
+  const rules = planRulesOf(doc); if (!rules.length) return '';
+  return `<section id="planRules" class="planrules"><h2>기획 규칙 <small>개발 내내 지킬 준수사항 ${rules.length}개</small></h2><ol>${rules.map(r => `<li>${xesc(r.text || '').replace(/\n/g, '<br>')}</li>`).join('')}</ol></section>`;
+}
+
+window.__wf = { buildOverviewScene, sceneCanvas, sceneSVG, enterOverview, get ov(){ return S.ov; }, get focus(){ return S.focus; }, get dirty(){ return S.dirty; }, get fileLabel(){ return S.fileLabel; }, get lastPdf(){ return S.lastPdf; }, jumpTo, linkPills, viewOnlyHTML, buildScene, get doc(){ return S.doc; }, get viewId(){ return S.viewId; }, get sel(){ return S.sel; }, get cam(){ return cam(); }, get undoLen(){ return S.undo.length; }, integrity, view:() => view(), eff:id => eff(placeOf(id)), scanDoc:d => scanDoc(d || S.doc), get runs(){ return S.runs; }, get flt(){ return S.flt; }, get lastScene(){ return S.lastScene; }, get multi(){ return Array.from(S.multi); }, overlaps:vid => overlaps(vid), toMermaid:() => toMermaid(view()), buildSVG:() => sceneSVG(buildScene(view()), 1), get colorBy(){ return S.colorBy; }, setColorBy:(m, p)=>setColorBy(m, p !== false), statusKey, nodePaint, viewStatusCounts, cssVar, statusOf, get build(){ return APP_BUILD; }, showUpdateBar:() => { const b = $('#updBar'); if (b) b.hidden = false; }, get chrome(){ return S.chrome; }, startTitleEdit, startDescEdit, startBodyEdit, startAnnEdit, startGroupTitleEdit, startEdgeLabelEdit, startViewTitleEdit, startInlineEdit, applyChrome, saveChrome, loadChrome, get pinch(){ return !!S.pinch; }, get ptrCount(){ return S.ptrs.size; }, syncChrome, togglePanel, closeDrawers, isTouchUi, isCompactLayout, idbGet:() => idbOp('readonly', st => st.get('auto')), get tabs(){ tabsInit(); return S.tabs.map(t => { const on = t.id === S.tabId, st = on ? S : (t.st || {}); return {id:t.id, active:on, title:tabTitleOf(st.doc), dirty:!!st.dirty, fileLabel:st.fileLabel || null, undoLen:(st.undo || []).length, viewId:st.viewId}; }); }, get tabId(){ return S.tabId; }, switchTab, newTab, closeTab, cycleTab, planRules:() => clone(planRulesOf()), addPlanRule, delPlanRule, movePlanRule, startPlanRuleEdit, autosaveNow, undo, redo };
 init();
 })();
 </script>
