@@ -1,6 +1,6 @@
 /* 워크플로우 트리 제작기 아이패드판. 온라인이면 네트워크 우선, 실패 시에만 캐시. 문서는 캐시하지 않는다. */
-const CACHE = 'wftree-1.2.5-ipad.4';
-const BUILD = '1.2.5-ipad.4';
+const CACHE = 'wftree-1.2.5-ipad.5';
+const BUILD = '1.2.5-ipad.5';
 const SHELL = [
   './',
   './index.html',

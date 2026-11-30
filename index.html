@@ -432,7 +432,7 @@ html.compact .navt{display:inline-flex}
 .hint-touch{display:none}
 html.touch .hint-touch,html.compact .hint-touch{display:inline}
 
-.app-build{font-size:10px;color:var(--muted);font-weight:500;letter-spacing:0;white-space:nowrap;opacity:.9;margin-left:2px}
+.app-build{font-size:12px;color:var(--accentInk);background:var(--accent);font-weight:800;letter-spacing:0;white-space:nowrap;margin-left:6px;padding:2px 8px;border-radius:999px;line-height:1.4}
 .updbar{position:fixed;left:50%;bottom:max(16px, env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;display:flex;gap:10px;align-items:center;background:var(--accentSoft);color:var(--accent);border:1px solid var(--accent);border-radius:12px;padding:8px 12px;box-shadow:var(--shadow);font-size:12px;font-weight:700}
 .updbar[hidden]{display:none !important}
 .updbar button{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accentInk);font-weight:700}
@@ -795,7 +795,7 @@ function isoNow(){ const d = new Date(), o = -d.getTimezoneOffset(), p = n => St
 function nowStr(){ const d = new Date(); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + ':' + String(d.getSeconds()).padStart(2,'0'); }
 
 /* ---------- 상태 ---------- */
-const APP_BUILD = '1.2.5-ipad.4';
+const APP_BUILD = '1.2.5-ipad.5';
 const S = { doc:null, viewId:null, sel:null, tool:'select', cams:{}, undo:[], redo:[], drag:null, theme:'dark', colorBy:'status', autoTimer:null, warnings:[], multi:new Set(), back:[], flt:{status:'', type:'', owner:'', done:'all'}, autoGroup:true, runs:[], tab:'log', sim:null, rev:0, dirty:false, focus:null, fileLabel:null, handle:null, filePath:null, savedAt:'', ptrs:new Map(), pinch:null, holdTimer:null, textEdit:null, tabs:null, tabId:null, srcHash:null };
 
 /* ---------- 불러오기와 정규화 ---------- */
@@ -3214,7 +3214,7 @@ const pickerOn = () => !HOST && typeof window.showSaveFilePicker === 'function' 
 function fmtClock(){ const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 function fileName(){ return S.fileLabel || (baseName() + '.wftree.json'); }
 function updateTitle(){
-  document.title = (S.dirty ? '● ' : '') + (S.fileLabel || '저장 안 한 문서') + ' — 워크플로우 트리 제작기';
+  document.title = (S.dirty ? '● ' : '') + (S.fileLabel || '저장 안 한 문서') + ' — 워크플로우 트리 제작기 v' + APP_BUILD;
   const el = $('#fileState'); if (el){ el.textContent = S.dirty ? '● 저장 안 됨' : (S.savedAt ? `저장됨 ${S.savedAt}` : '파일로 저장 전'); el.className = 'fstate' + (S.dirty ? ' dirty' : ''); el.title = S.fileLabel ? `파일: ${S.filePath || S.fileLabel}` : '아직 파일로 저장하지 않았다. 편집 내용은 자동 저장(브라우저 안)만 된다.'; }
   if (HOST && HOST.setDirty) HOST.setDirty(anyDirty(), S.fileLabel || '');
   renderDocTabs();
