@@ -276,7 +276,7 @@ svg.edges .ln.sim{stroke-width:3.4;filter:drop-shadow(0 0 3px var(--done-edge))}
 .vlist .vrow .vk{font-size:9.5px;font-weight:700;border:1px solid var(--line2);border-radius:5px;padding:0 5px;color:var(--ink2);white-space:nowrap}
 .vlist .vadd{height:28px;border:1px dashed var(--line2);background:transparent;position:relative}
 .vlist .vadd .vbr{position:absolute;left:-10px;top:-6px;bottom:50%;border-left:2px solid var(--line2);width:0}
-.nlinks{position:absolute;left:4px;top:calc(100% + 3px);display:flex;gap:4px;z-index:5;max-width:max(100%,330px)}
+.nlinks{position:absolute;left:4px;right:4px;bottom:3px;top:auto;display:flex;flex-wrap:nowrap;align-items:center;gap:4px;z-index:2;max-width:none;margin:0;overflow:hidden}
 .lk{height:16px;line-height:14px;padding:0 7px;border-radius:8px;font-size:10px;font-weight:500;border:1px solid var(--accent);background:var(--accentSoft);color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;max-width:230px}
 .lk:hover{background:var(--accent);color:var(--accentInk)}
 .lk.bad{border-style:dashed;color:var(--warn);border-color:var(--warn);background:transparent}
@@ -549,22 +549,25 @@ html[data-progress="1"] #prAdd,html[data-progress="1"] .pr-ops,html[data-progres
 .dt-resume[hidden]{display:none !important}
 html.touch .dt-resume{height:32px;font-size:13px}
 
-/* ---------- 칸 카드 내용만큼 높이 (v1.2.7) ---------- */
-.node .ntitle{white-space:normal;overflow:visible;text-overflow:unset;overflow-wrap:anywhere;word-break:keep-all;line-height:1.35}
-.node .nrow{flex-wrap:wrap;align-items:flex-start}
-.node .kind{max-width:100%;overflow:visible;height:auto;min-height:18px;white-space:normal;line-height:1.3;padding:1px 6px}
-.node .kind span{overflow:visible;text-overflow:unset;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
-.node .nbi{display:flex;flex-wrap:wrap;overflow:visible;flex:1 1 80px;min-width:0;row-gap:3px}
-.node .nbadges{display:flex;flex-wrap:wrap;overflow:visible;white-space:normal;row-gap:3px}
-.node .nb{height:auto;min-height:17px;line-height:1.3;padding:1px 6px;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
-.node .nid{flex:0 0 auto}
-.ndesc{max-height:none;overflow:visible;overflow-wrap:anywhere;word-break:keep-all}
-.node .nchips{display:flex;flex-wrap:wrap;align-items:flex-start;overflow:visible;white-space:normal;row-gap:4px}
-.node .ch{max-width:100%;height:auto;min-height:16px;line-height:1.3;white-space:normal;overflow:visible;text-overflow:unset;overflow-wrap:anywhere;word-break:keep-all;padding:1px 5px}
-.nlinks{position:static;left:auto;top:auto;display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px;margin-top:5px;max-width:100%;z-index:auto}
-.lk{max-width:100%;height:auto;min-height:16px;line-height:1.3;white-space:normal;overflow:visible;text-overflow:unset;overflow-wrap:anywhere;word-break:keep-all;padding:1px 7px}
-.lk.more{max-width:100%}
-.ndesc .inline-edit-multi{max-height:none}
+/* ---------- 칸 접기·펼치기 (v1.2.8) ---------- */
+/* 기본(접힌) 카드는 v1.2.6처럼 고정 크기·말줄임. 펼친 칸만 글을 다 보여주고 다른 칸 위에 뜬다. */
+.node .nexp{flex:0 0 auto;width:18px;height:18px;margin-left:4px;padding:0;border:1px solid var(--line2);border-radius:4px;background:var(--btn);color:var(--ink2);font-size:10px;line-height:16px;cursor:pointer}
+.node .nexp:hover,.node .nexp:focus-visible{border-color:var(--accent);color:var(--accent)}
+.node.open{z-index:16;overflow:visible;box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 28%,transparent)}
+.node.open .ntitle{white-space:normal;overflow:visible;text-overflow:unset;overflow-wrap:anywhere;word-break:keep-all;line-height:1.35}
+.node.open .nrow{flex-wrap:wrap;align-items:flex-start}
+.node.open .kind{max-width:100%;overflow:visible;height:auto;min-height:18px;white-space:normal;line-height:1.3;padding:1px 6px}
+.node.open .kind span{overflow:visible;text-overflow:unset;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.node.open .nbi,.node.open .nbadges{display:flex;flex-wrap:wrap;overflow:visible;white-space:normal;row-gap:3px;flex:1 1 80px;min-width:0}
+.node.open .nb{height:auto;min-height:17px;line-height:1.3;padding:1px 6px;white-space:normal;overflow:visible;text-overflow:unset;overflow-wrap:anywhere;word-break:keep-all}
+.node.open .nid{flex:0 0 auto}
+.node.open .ndesc{max-height:12.5em;overflow-x:hidden;overflow-y:auto;overflow-wrap:anywhere;word-break:keep-all}
+.node.open .nchips{display:flex;flex-wrap:wrap;align-items:flex-start;overflow:visible;white-space:normal;row-gap:4px}
+.node.open .ch{max-width:100%;height:auto;min-height:16px;line-height:1.3;white-space:normal;overflow:visible;text-overflow:unset;overflow-wrap:anywhere;word-break:keep-all;padding:1px 5px}
+.node.open .nlinks{position:static;left:auto;right:auto;bottom:auto;top:auto;display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px;margin-top:5px;max-width:100%;overflow:visible}
+.node.open .lk{max-width:100%;height:auto;min-height:16px;line-height:1.3;white-space:normal;overflow:visible;text-overflow:unset;overflow-wrap:anywhere;word-break:keep-all;padding:1px 7px}
+#world.focusing .node.open{z-index:16;opacity:1}
+html.touch .node .nexp{width:24px;height:24px;font-size:12px;line-height:22px}
 
 /* 선택한 선의 끝칸(hi, z-index 7) 위에 끼우기 + 버튼이 오도록 */
 #world.focusing .eplus{z-index:10}
@@ -703,6 +706,7 @@ html.touch .dt-resume{height:32px;font-size:13px}
         <input id="zoomPct" value="100" aria-label="확대 비율(%)" inputmode="numeric"><span>%</span>
         <button class="tbtn" id="btnZoomIn" type="button" aria-label="확대">+</button>
         <button class="tbtn" id="btnFit" type="button">맞춤</button>
+        <button class="tbtn" id="btnToggleCards" type="button" title="이 보기의 칸을 모두 펼쳐 글을 읽는다" aria-pressed="false">칸 펼치기</button>
       </div>
     </div>
     <div class="btabs" id="btabs">
@@ -737,7 +741,7 @@ html.touch .dt-resume{height:32px;font-size:13px}
 </div>
 <div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><h3 id="mTitle"></h3><div id="mBody"></div><div class="mbtns" id="mBtns"></div></div></div>
 <canvas id="measure" width="10" height="10" hidden></canvas>
-<script type="application/json" id="sampleDoc">{"format": "wftree", "version": 1, "meta": {"project": "협력사 서류 적합성 확인", "version": "v1.1", "date": "2026-11-21", "requester": "웅님", "defaultView": "flow", "viewType": "흐름도", "theme": "light", "docKind": "run"}, "views": [{"id": "flow", "type": "흐름도", "title": "협력사 서류 적합성 확인", "nodes": [{"id": "T1", "x": 360, "y": 40}, {"id": "A1", "x": 360, "y": 207}, {"id": "G1", "x": 360, "y": 422}, {"id": "O1", "x": 120, "y": 460}, {"id": "R1", "x": 560, "y": 594}, {"id": "W1", "x": 560, "y": 761}, {"id": "A2", "x": 300, "y": 664}, {"id": "E1", "x": 60, "y": 770}], "edges": [{"id": "e1", "from": "T1", "to": "A1", "kind": "정상", "dashed": false, "style": "orthogonal"}, {"id": "e2", "from": "A1", "to": "G1", "kind": "정상", "dashed": false, "style": "orthogonal"}, {"id": "e3", "from": "G1", "fromPort": "yes", "to": "O1", "label": "예", "kind": "정상", "condition": "기준 적합", "dashed": false, "style": "curved"}, {"id": "e4", "from": "G1", "fromPort": "no", "to": "R1", "label": "아니오", "kind": "정상", "condition": "기준 부적합", "dashed": false, "style": "orthogonal"}, {"id": "e5", "from": "O1", "to": "E1", "kind": "정상", "dashed": false, "style": "orthogonal"}, {"id": "e6", "from": "R1", "to": "W1", "kind": "정상", "dashed": false, "style": "orthogonal"}, {"id": "e7", "from": "W1", "to": "A2", "kind": "정상", "dashed": false, "style": "orthogonal"}, {"id": "e8", "from": "A2", "to": "G1", "kind": "되돌림", "label": "재판정", "dashed": false, "style": "orthogonal"}, {"id": "e9", "from": "R1", "to": "O1", "label": "검토 합격", "kind": "우회/백업", "dashed": true, "style": "straight"}], "groups": [{"id": "g-judge", "kind": "상자", "title": "적합성 판정", "x": 96, "y": 388, "w": 688, "h": 341, "memberIds": ["G1", "O1", "R1"]}], "notes": [{"id": "n-memo", "text": "합격 갈래의 승인 출력은 이전 건 완료분이다. 이번 접수는 사람 검토로 갔다.", "x": 640, "y": 40, "w": 200, "h": 80}], "theme": "light"}, {"id": "arch", "type": "시스템 구조도", "title": "서류 적합성 확인 — 저장 위치", "nodes": [{"id": "DEV1", "x": 40, "y": 80}, {"id": "ST1", "x": 280, "y": 80}, {"id": "SV1", "x": 280, "y": 284}, {"id": "ST2", "x": 540, "y": 80}], "edges": [{"id": "s1", "from": "DEV1", "to": "ST1", "kind": "정상", "dashed": false}, {"id": "s2", "from": "ST1", "to": "SV1", "kind": "정상", "dashed": false}, {"id": "s3", "from": "SV1", "to": "ST1", "kind": "되돌림", "label": "요약 반영", "dashed": false}, {"id": "s4", "from": "ST1", "to": "ST2", "kind": "정상", "label": "합격 시", "dashed": true}], "groups": [{"id": "z-box", "kind": "구역", "title": "박스", "x": 240, "y": 40, "w": 264, "h": 416, "memberIds": ["ST1", "SV1"]}, {"id": "z-laptop", "kind": "구역", "title": "노트북 F:", "x": 500, "y": 40, "w": 264, "h": 212, "memberIds": ["ST2"]}, {"id": "z-ext", "kind": "구역", "title": "외부(협력사 제출)", "x": 16, "y": 40, "w": 248, "h": 169, "memberIds": ["DEV1"]}], "notes": []}], "issues": [{"id": "ISS-N1", "severity": "중간", "nodeIds": ["W1"], "title": "보완 회신 기한 초과 여부의 근거가 없다", "fix": "요청일과 기한을 접수 기록에 남기고, 초과 시 막힘 사유를 적는다.", "status": "열림"}], "releaseNotes": [{"date": "2026-11-21", "version": "v1.1", "requester": "웅님", "note": "조건부 승인 반영. 테마, 긴 설명, 선 모양, 글상자, 사용자 정의 종류를 선택 필드로 더함."}, {"date": "2026-11-21", "version": "v1", "requester": "웅님", "note": "기획 예제. 협력사 서류 적합성 흐름과 저장 위치 구조 뷰를 한 파일에 담음."}], "customTypes": [{"id": "label-check", "title": "표시 항목 점검", "mode": "흐름", "description": "필수 표시 항목만 대조하는 칸.", "defaultStyle": {"color": "#1D6FD8", "icon": "clipboard"}}], "textBoxes": [{"id": "tb1", "viewId": "flow", "text": "합격 갈래는 왼쪽에, 불합격 갈래는 오른쪽에 둔다. 선이 겹치지 않게 자리를 잡는다.", "x": 860, "y": 600, "w": 220, "h": 88}], "nodes": [{"id": "T1", "type": "trigger", "title": "협력사 서류 접수", "props": {"owner": "입고관리", "status": "완료", "evidence": "근거 확인", "time": "접수 즉시", "inputs": ["협력사 제출 서류"], "outputs": ["접수 묶음"], "decidedBy": "", "ref": "", "completedAt": "2026-11-21T10:12:00+09:00", "description": "표시사항·성적서·인증서를 받는다."}, "annotation": {"text": "**접수 때 확인할 것**\n- 제출자 이름과 일자\n- 파일 누락 여부\n원본은 검토 폴더에만 둔다.", "side": "left", "collapsed": false, "w": 200, "h": 110}}, {"id": "A1", "type": "ai", "title": "AI 서류 요약", "props": {"owner": "검토 세션", "status": "완료", "evidence": "근거 확인", "time": "접수 후 30분", "inputs": ["접수 묶음"], "outputs": ["요약", "체크리스트 초안"], "decidedBy": "", "ref": "D-12", "completedAt": "2026-11-21T10:40:00+09:00", "prompt": "제출 서류에서 제품명, 업소명, 표시 항목, 성적서 항목을 뽑아 표로 요약한다. 없는 항목은 빈칸으로 둔다.", "model": "로컬 이름표만", "timeout": "10분", "fallback": "사람 검토로 보낸다"}, "annotation": {"text": "**AI 서류 요약 요령**\n- 제품명·업소명을 먼저 뽑는다\n- 없는 항목은 빈칸으로 둔다\n- 성적서 숫자만 옮기고 해석하지 않는다", "side": "right", "collapsed": false, "w": 230, "h": 130}, "links": [{"view": "arch", "nodeId": "ST1"}]}, {"id": "G1", "type": "gate", "title": "기준 적합?", "props": {"owner": "검토 세션", "status": "완료", "evidence": "근거 확인", "time": "요약 후 당일", "inputs": ["요약", "체크리스트 초안"], "outputs": ["판정 결과"], "decidedBy": "자동 초안, 최종은 검토자", "ref": "Q7", "completedAt": "2026-11-21T11:05:00+09:00", "gate": {"criteria": "필수 표시 항목이 모두 있고, 성적서 항목이 자체 기준에 맞는지 본다.", "result": "불합격", "onFail": "사람 검토로 보낸다"}}}, {"id": "O1", "type": "output", "title": "승인 출력", "props": {"owner": "입고관리", "status": "완료", "evidence": "근거 확인", "time": "합격 당일", "inputs": ["판정 결과"], "outputs": ["승인 통지", "입고 가능 표시"], "decidedBy": "입고 담당", "ref": "", "completedAt": "2026-11-20T16:20:00+09:00", "description": "합격 갈래의 산출. 이 예제의 현재 접수는 불합격 갈래로 갔다."}, "links": [{"view": "arch", "nodeId": "ST2"}]}, {"id": "R1", "type": "review", "title": "사람 검토", "props": {"owner": "표시검토 세션", "status": "진행 중", "evidence": "근거 확인", "time": "SLA 1 작업일", "inputs": ["판정 결과", "원본 서류"], "outputs": ["검토 의견", "보완 요청 항목"], "decidedBy": "표시검토 담당", "ref": "D-12", "description": "게이트 불합격 건을 사람이 다시 본다."}}, {"id": "W1", "type": "wait", "title": "보완 요청 대기", "props": {"owner": "입고관리", "status": "막힘", "evidence": "근거 미확인", "time": "요청 후 5 작업일", "inputs": ["보완 요청 항목"], "outputs": ["보완본"], "decidedBy": "", "ref": "N1", "description": "협력사 회신을 기다린다. 기한 초과 여부는 아직 근거가 없다."}, "annotation": {"text": "**보완 대기 메모**\n- 요청일과 기한을 적는다\n- 회신이 오면 막힘을 푼다", "side": "bottom", "collapsed": true, "w": 200, "h": 96}}, {"id": "A2", "type": "ai", "title": "보완본 재요약", "props": {"owner": "검토 세션", "status": "대기", "evidence": "근거 미확인", "time": "보완본 접수 후 30분", "inputs": ["보완본"], "outputs": ["재요약"], "decidedBy": "", "ref": "", "prompt": "보완 항목만 이전 요약과 대조한다.", "model": "로컬 이름표만", "fallback": "사람 검토로 보낸다"}, "style": {"color": "#C44732", "icon": "spark", "w": 200, "h": 70}}, {"id": "E1", "type": "end", "title": "끝", "props": {"owner": "입고관리", "status": "대기", "evidence": "근거 확인", "time": "", "inputs": ["승인 통지", "재요약 후 최종 판정"], "outputs": [], "decidedBy": "", "ref": ""}}, {"id": "DEV1", "type": "device", "title": "개인 노트북", "props": {"owner": "웅님", "status": "완료", "evidence": "근거 확인", "inputs": [], "outputs": ["접수 스캔본"], "description": "접수 파일을 모은다. 경로 세부·식별자는 적지 않는다."}}, {"id": "ST1", "type": "store", "title": "검토 작업 폴더", "props": {"owner": "검토 세션", "status": "진행 중", "evidence": "근거 확인", "inputs": ["접수 스캔본", "요약"], "outputs": ["판정 결과"], "description": "박스 안 작업 폴더. 저장소 ID는 넣지 않는다."}}, {"id": "SV1", "type": "service", "title": "로컬 요약 도구", "props": {"owner": "검토 세션", "status": "완료", "evidence": "근거 확인", "inputs": ["접수 스캔본"], "outputs": ["요약"], "description": "이름표만 둔다. 키와 엔드포인트는 저장하지 않는다."}, "links": [{"view": "flow", "nodeId": "A1"}]}, {"id": "ST2", "type": "store", "title": "승인 산출 보관", "props": {"owner": "입고관리", "status": "대기", "evidence": "근거 미확인", "inputs": ["승인 통지"], "outputs": [], "description": "노트북 F: 쪽 보관. 실제 폴더 식별자는 넣지 않는다."}}]}</script>
+<script type="application/json" id="sampleDoc">{"format": "wftree", "version": 1, "meta": {"project": "협력사 서류 적합성 확인", "version": "v1.1", "date": "2026-11-21", "requester": "웅님", "defaultView": "flow", "viewType": "흐름도", "theme": "light", "docKind": "run"}, "views": [{"id": "flow", "type": "흐름도", "title": "협력사 서류 적합성 확인", "nodes": [{"id": "T1", "x": 360, "y": 40}, {"id": "A1", "x": 360, "y": 160}, {"id": "G1", "x": 360, "y": 326}, {"id": "O1", "x": 120, "y": 460}, {"id": "R1", "x": 560, "y": 460}, {"id": "W1", "x": 560, "y": 600}, {"id": "A2", "x": 300, "y": 620}, {"id": "E1", "x": 60, "y": 770}], "edges": [{"id": "e1", "from": "T1", "to": "A1", "kind": "정상", "dashed": false, "style": "orthogonal"}, {"id": "e2", "from": "A1", "to": "G1", "kind": "정상", "dashed": false, "style": "orthogonal"}, {"id": "e3", "from": "G1", "fromPort": "yes", "to": "O1", "label": "예", "kind": "정상", "condition": "기준 적합", "dashed": false, "style": "curved"}, {"id": "e4", "from": "G1", "fromPort": "no", "to": "R1", "label": "아니오", "kind": "정상", "condition": "기준 부적합", "dashed": false, "style": "orthogonal"}, {"id": "e5", "from": "O1", "to": "E1", "kind": "정상", "dashed": false, "style": "orthogonal"}, {"id": "e6", "from": "R1", "to": "W1", "kind": "정상", "dashed": false, "style": "orthogonal"}, {"id": "e7", "from": "W1", "to": "A2", "kind": "정상", "dashed": false, "style": "orthogonal"}, {"id": "e8", "from": "A2", "to": "G1", "kind": "되돌림", "label": "재판정", "dashed": false, "style": "orthogonal"}, {"id": "e9", "from": "R1", "to": "O1", "label": "검토 합격", "kind": "우회/백업", "dashed": true, "style": "straight"}], "groups": [{"id": "g-judge", "kind": "상자", "title": "적합성 판정", "x": 60, "y": 300, "w": 760, "h": 260, "memberIds": ["G1", "O1", "R1"]}], "notes": [{"id": "n-memo", "text": "합격 갈래의 승인 출력은 이전 건 완료분이다. 이번 접수는 사람 검토로 갔다.", "x": 640, "y": 40, "w": 200, "h": 80}], "theme": "light"}, {"id": "arch", "type": "시스템 구조도", "title": "서류 적합성 확인 — 저장 위치", "nodes": [{"id": "DEV1", "x": 40, "y": 80}, {"id": "ST1", "x": 280, "y": 80}, {"id": "SV1", "x": 280, "y": 220}, {"id": "ST2", "x": 540, "y": 80}], "edges": [{"id": "s1", "from": "DEV1", "to": "ST1", "kind": "정상", "dashed": false}, {"id": "s2", "from": "ST1", "to": "SV1", "kind": "정상", "dashed": false}, {"id": "s3", "from": "SV1", "to": "ST1", "kind": "되돌림", "label": "요약 반영", "dashed": false}, {"id": "s4", "from": "ST1", "to": "ST2", "kind": "정상", "label": "합격 시", "dashed": true}], "groups": [{"id": "z-box", "kind": "구역", "title": "박스", "x": 240, "y": 40, "w": 240, "h": 280, "memberIds": ["ST1", "SV1"]}, {"id": "z-laptop", "kind": "구역", "title": "노트북 F:", "x": 500, "y": 40, "w": 200, "h": 160, "memberIds": ["ST2"]}, {"id": "z-ext", "kind": "구역", "title": "외부(협력사 제출)", "x": 20, "y": 40, "w": 200, "h": 160, "memberIds": ["DEV1"]}], "notes": []}], "issues": [{"id": "ISS-N1", "severity": "중간", "nodeIds": ["W1"], "title": "보완 회신 기한 초과 여부의 근거가 없다", "fix": "요청일과 기한을 접수 기록에 남기고, 초과 시 막힘 사유를 적는다.", "status": "열림"}], "releaseNotes": [{"date": "2026-11-21", "version": "v1.1", "requester": "웅님", "note": "조건부 승인 반영. 테마, 긴 설명, 선 모양, 글상자, 사용자 정의 종류를 선택 필드로 더함."}, {"date": "2026-11-21", "version": "v1", "requester": "웅님", "note": "기획 예제. 협력사 서류 적합성 흐름과 저장 위치 구조 뷰를 한 파일에 담음."}], "customTypes": [{"id": "label-check", "title": "표시 항목 점검", "mode": "흐름", "description": "필수 표시 항목만 대조하는 칸.", "defaultStyle": {"color": "#1D6FD8", "icon": "clipboard"}}], "textBoxes": [{"id": "tb1", "viewId": "flow", "text": "합격 갈래는 왼쪽에, 불합격 갈래는 오른쪽에 둔다. 선이 겹치지 않게 자리를 잡는다.", "x": 860, "y": 600, "w": 220, "h": 88}], "nodes": [{"id": "T1", "type": "trigger", "title": "협력사 서류 접수", "props": {"owner": "입고관리", "status": "완료", "evidence": "근거 확인", "time": "접수 즉시", "inputs": ["협력사 제출 서류"], "outputs": ["접수 묶음"], "decidedBy": "", "ref": "", "completedAt": "2026-11-21T10:12:00+09:00", "description": "표시사항·성적서·인증서를 받는다."}, "annotation": {"text": "**접수 때 확인할 것**\n- 제출자 이름과 일자\n- 파일 누락 여부\n원본은 검토 폴더에만 둔다.", "side": "left", "collapsed": false, "w": 200, "h": 110}}, {"id": "A1", "type": "ai", "title": "AI 서류 요약", "props": {"owner": "검토 세션", "status": "완료", "evidence": "근거 확인", "time": "접수 후 30분", "inputs": ["접수 묶음"], "outputs": ["요약", "체크리스트 초안"], "decidedBy": "", "ref": "D-12", "completedAt": "2026-11-21T10:40:00+09:00", "prompt": "제출 서류에서 제품명, 업소명, 표시 항목, 성적서 항목을 뽑아 표로 요약한다. 없는 항목은 빈칸으로 둔다.", "model": "로컬 이름표만", "timeout": "10분", "fallback": "사람 검토로 보낸다"}, "annotation": {"text": "**AI 서류 요약 요령**\n- 제품명·업소명을 먼저 뽑는다\n- 없는 항목은 빈칸으로 둔다\n- 성적서 숫자만 옮기고 해석하지 않는다", "side": "right", "collapsed": false, "w": 230, "h": 130}, "links": [{"view": "arch", "nodeId": "ST1"}]}, {"id": "G1", "type": "gate", "title": "기준 적합?", "props": {"owner": "검토 세션", "status": "완료", "evidence": "근거 확인", "time": "요약 후 당일", "inputs": ["요약", "체크리스트 초안"], "outputs": ["판정 결과"], "decidedBy": "자동 초안, 최종은 검토자", "ref": "Q7", "completedAt": "2026-11-21T11:05:00+09:00", "gate": {"criteria": "필수 표시 항목이 모두 있고, 성적서 항목이 자체 기준에 맞는지 본다.", "result": "불합격", "onFail": "사람 검토로 보낸다"}}}, {"id": "O1", "type": "output", "title": "승인 출력", "props": {"owner": "입고관리", "status": "완료", "evidence": "근거 확인", "time": "합격 당일", "inputs": ["판정 결과"], "outputs": ["승인 통지", "입고 가능 표시"], "decidedBy": "입고 담당", "ref": "", "completedAt": "2026-11-20T16:20:00+09:00", "description": "합격 갈래의 산출. 이 예제의 현재 접수는 불합격 갈래로 갔다."}, "links": [{"view": "arch", "nodeId": "ST2"}]}, {"id": "R1", "type": "review", "title": "사람 검토", "props": {"owner": "표시검토 세션", "status": "진행 중", "evidence": "근거 확인", "time": "SLA 1 작업일", "inputs": ["판정 결과", "원본 서류"], "outputs": ["검토 의견", "보완 요청 항목"], "decidedBy": "표시검토 담당", "ref": "D-12", "description": "게이트 불합격 건을 사람이 다시 본다."}}, {"id": "W1", "type": "wait", "title": "보완 요청 대기", "props": {"owner": "입고관리", "status": "막힘", "evidence": "근거 미확인", "time": "요청 후 5 작업일", "inputs": ["보완 요청 항목"], "outputs": ["보완본"], "decidedBy": "", "ref": "N1", "description": "협력사 회신을 기다린다. 기한 초과 여부는 아직 근거가 없다."}, "annotation": {"text": "**보완 대기 메모**\n- 요청일과 기한을 적는다\n- 회신이 오면 막힘을 푼다", "side": "bottom", "collapsed": true, "w": 200, "h": 96}}, {"id": "A2", "type": "ai", "title": "보완본 재요약", "props": {"owner": "검토 세션", "status": "대기", "evidence": "근거 미확인", "time": "보완본 접수 후 30분", "inputs": ["보완본"], "outputs": ["재요약"], "decidedBy": "", "ref": "", "prompt": "보완 항목만 이전 요약과 대조한다.", "model": "로컬 이름표만", "fallback": "사람 검토로 보낸다"}, "style": {"color": "#C44732", "icon": "spark", "w": 200, "h": 70}}, {"id": "E1", "type": "end", "title": "끝", "props": {"owner": "입고관리", "status": "대기", "evidence": "근거 확인", "time": "", "inputs": ["승인 통지", "재요약 후 최종 판정"], "outputs": [], "decidedBy": "", "ref": ""}}, {"id": "DEV1", "type": "device", "title": "개인 노트북", "props": {"owner": "웅님", "status": "완료", "evidence": "근거 확인", "inputs": [], "outputs": ["접수 스캔본"], "description": "접수 파일을 모은다. 경로 세부·식별자는 적지 않는다."}}, {"id": "ST1", "type": "store", "title": "검토 작업 폴더", "props": {"owner": "검토 세션", "status": "진행 중", "evidence": "근거 확인", "inputs": ["접수 스캔본", "요약"], "outputs": ["판정 결과"], "description": "박스 안 작업 폴더. 저장소 ID는 넣지 않는다."}}, {"id": "SV1", "type": "service", "title": "로컬 요약 도구", "props": {"owner": "검토 세션", "status": "완료", "evidence": "근거 확인", "inputs": ["접수 스캔본"], "outputs": ["요약"], "description": "이름표만 둔다. 키와 엔드포인트는 저장하지 않는다."}, "links": [{"view": "flow", "nodeId": "A1"}]}, {"id": "ST2", "type": "store", "title": "승인 산출 보관", "props": {"owner": "입고관리", "status": "대기", "evidence": "근거 미확인", "inputs": ["승인 통지"], "outputs": [], "description": "노트북 F: 쪽 보관. 실제 폴더 식별자는 넣지 않는다."}}]}</script>
 <script>'use strict';
 (function(){
 /* ---------- 상수 ---------- */
@@ -821,8 +825,8 @@ function isoNow(){ const d = new Date(), o = -d.getTimezoneOffset(), p = n => St
 function nowStr(){ const d = new Date(); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + ':' + String(d.getSeconds()).padStart(2,'0'); }
 
 /* ---------- 상태 ---------- */
-const APP_BUILD = '1.2.7-ipad.1';
-const S = { doc:null, viewId:null, sel:null, tool:'select', cams:{}, undo:[], redo:[], drag:null, theme:'dark', colorBy:'status', autoTimer:null, warnings:[], multi:new Set(), back:[], flt:{status:'', type:'', owner:'', done:'all'}, autoGroup:true, runs:[], tab:'log', sim:null, rev:0, dirty:false, focus:null, fileLabel:null, handle:null, filePath:null, savedAt:'', ptrs:new Map(), pinch:null, holdTimer:null, textEdit:null, tabs:null, tabId:null, srcHash:null };
+const APP_BUILD = '1.2.8-ipad.1';
+const S = { doc:null, viewId:null, sel:null, tool:'select', cams:{}, undo:[], redo:[], drag:null, theme:'dark', colorBy:'status', autoTimer:null, warnings:[], multi:new Set(), expanded:new Set(), back:[], flt:{status:'', type:'', owner:'', done:'all'}, autoGroup:true, runs:[], tab:'log', sim:null, rev:0, dirty:false, focus:null, fileLabel:null, handle:null, filePath:null, savedAt:'', ptrs:new Map(), pinch:null, holdTimer:null, textEdit:null, tabs:null, tabId:null, srcHash:null };
 
 /* ---------- 불러오기와 정규화 ---------- */
 function normEvidence(o){
@@ -894,7 +898,7 @@ function eff(place){
   m._h = num(st.h, 0) || num(place.h, 0) || (c ? num(c.h, 0) : 0) || DEF_H;
   m._h0 = m._h;
   m._compact = m._h < 62;
-  applyFittedHeight(m);
+  if (S.expanded && S.expanded.has(place.id || m.id)) applyFittedHeight(m);
   return m;
 }
 /* 저장 높이(_h0)는 그대로 두고, 글이 다 보이도록 렌더 높이(_h)만 키운다. 좌표는 바꾸지 않는다. */
@@ -903,7 +907,7 @@ function fitCacheKey(n){
   const pills = (typeof linkPills === 'function' ? linkPills(n.id) : []).map(x => x.text).join('\n');
   const iss = (S.doc && typeof issuesByNode === 'function') ? (issuesByNode()[n.id] || {}) : {};
   const shared = (S.doc && typeof viewsWith === 'function' && viewsWith(n.id).length > 1) ? '1' : '0';
-  return [S.theme || '', n.id, n._w, n._compact ? 1 : 0, n.title || '', n.type || '', pr.description || '', pr.owner || '', pr.evidence || '', pr.time || '', JSON.stringify(pr.inputs || []), JSON.stringify(pr.badges || []), (pr.gate && pr.gate.result) || '', pr.status || '', pills, shared, iss.n || 0, iss.sev || ''].join('');
+  return [S.theme || '', n.id, n._w, n._compact ? 1 : 0, 'open', n.title || '', n.type || '', pr.description || '', pr.owner || '', pr.evidence || '', pr.time || '', JSON.stringify(pr.inputs || []), JSON.stringify(pr.badges || []), (pr.gate && pr.gate.result) || '', pr.status || '', pills, shared, iss.n || 0, iss.sev || ''].join('');
 }
 function ensureFitHost(){
   let host = document.getElementById('nodeFitHost');
@@ -918,11 +922,12 @@ function ensureFitHost(){
   if (!el){ el = document.createElement('div'); host.appendChild(el); }
   return el;
 }
-function nodeFlowHTML(n, p){
+function nodeFlowHTML(n, p, forceOpen){
   const ti = typeInfo(n.type), pr = isObj(n.props) ? n.props : {}, stl = isObj(n.style) ? n.style : {};
   const paint = nodePaint(n);
   const tc = stl.color || tagColor(ti), ink = stl.color ? '#ffffff' : tagInk(ti), ic = stl.icon || ti.icon;
   const shared = viewsWith(p.id).length > 1;
+  const open = forceOpen === true || !!(S.expanded && S.expanded.has(p.id));
   const badges = (Array.isArray(pr.badges) ? pr.badges : []).map(b => `<span class="nb">${esc(b)}</span>`);
   if (pr.gate && pr.gate.result) badges.push(`<span class="nb">${esc(pr.gate.result)}</span>`);
   const iss = issuesByNode()[p.id]; if (iss) badges.unshift(`<span class="nb iss sev-${esc(iss.sev)}" title="${esc(iss.titles.join(' / '))}">문제 ${iss.n}</span>`);
@@ -932,11 +937,13 @@ function nodeFlowHTML(n, p){
   if (pr.time) chips.push(`<span class="ch" title="시간: ${esc(pr.time)}">${icon('clock', 10)}${esc(pr.time)}</span>`);
   if (Array.isArray(pr.inputs) && pr.inputs.length) chips.push(`<span class="ch" title="입력: ${esc(pr.inputs.join(', '))}">입력 ${esc(pr.inputs[0])}${pr.inputs.length > 1 ? ' +' + (pr.inputs.length - 1) : ''}</span>`);
   const compact = !!n._compact;
-  return `<div class="nrow"><span class="kind" style="background:${esc(tc)};color:${ink}">${icon(ic, 11)}<span>${esc(ti.label)}</span></span>${badges.length ? `<span class="nbi">${badges.join('')}</span>` : ''}${shared ? '<span class="nb share" title="여러 보기에서 같이 쓰는 칸">공유</span>' : ''}<span class="nid">${esc(p.id)}</span></div>`
+  const expTitle = open ? '칸 글을 접는다' : '칸 글을 펼쳐 모두 읽는다';
+  const expBtn = `<button type="button" class="nexp" data-exp="${esc(p.id)}" title="${expTitle}" aria-label="${expTitle}">${open ? '▴' : '▾'}</button>`;
+  return `<div class="nrow"><span class="kind" style="background:${esc(tc)};color:${ink}">${icon(ic, 11)}<span>${esc(ti.label)}</span></span>${badges.length ? `<span class="nbi">${badges.join('')}</span>` : ''}${shared ? '<span class="nb share" title="여러 보기에서 같이 쓰는 칸">공유</span>' : ''}<span class="nid">${esc(p.id)}</span>${expBtn}</div>`
     + `<div class="ntitle">${compact ? `<span style="color:${esc(tc)}">${icon(ic, 12)}</span>` : ''}${esc(n.title || '')}</div>`
     + (pr.description ? `<div class="ndesc">${esc(pr.description)}</div>` : '')
     + (chips.length ? `<div class="nchips">${chips.join('')}</div>` : '')
-    + (typeof linkStripHTML === 'function' ? linkStripHTML(p.id) : '');
+    + (typeof linkStripHTML === 'function' ? linkStripHTML(p.id, open) : '');
 }
 function measureFittedH(n){
   const saved = n._h0 != null ? n._h0 : n._h;
@@ -945,9 +952,9 @@ function measureFittedH(n){
   S._fitCache = S._fitCache || new Map();
   if (S._fitCache.has(key)) return S._fitCache.get(key);
   const el = ensureFitHost();
-  el.className = 'node' + (n._compact ? ' compact' : '');
+  el.className = 'node open' + (n._compact ? ' compact' : '');
   el.style.cssText = 'position:relative;left:0;top:0;width:' + n._w + 'px;height:auto;margin:0;';
-  el.innerHTML = nodeFlowHTML(n, {id:n.id});
+  el.innerHTML = nodeFlowHTML(n, {id:n.id}, true);
   const h = Math.ceil(el.getBoundingClientRect().height);
   const out = Math.max(saved, h || saved);
   S._fitCache.set(key, out);
@@ -961,6 +968,29 @@ function applyFittedHeight(n){
   if (n._compact == null) n._compact = n._h0 < 62;
   n._h = measureFittedH(n);
   return n;
+}
+function isNodeOpen(id){ return !!(S.expanded && S.expanded.has(id)); }
+function syncExpandBtn(){
+  const b = document.getElementById('btnToggleCards'); if (!b) return;
+  const ids = ((view() || {}).nodes || []).map(p => p.id);
+  const any = ids.some(id => isNodeOpen(id));
+  b.textContent = any ? '칸 접기' : '칸 펼치기';
+  b.title = any ? '이 보기에서 펼친 칸을 모두 접는다' : '이 보기의 칸을 모두 펼쳐 글을 읽는다';
+  b.setAttribute('aria-pressed', any ? 'true' : 'false');
+}
+function toggleExpand(id){
+  if (!id) return;
+  S.expanded = S.expanded || new Set();
+  if (S.expanded.has(id)) S.expanded.delete(id); else S.expanded.add(id);
+  renderAll();
+}
+function toggleExpandAll(){
+  S.expanded = S.expanded || new Set();
+  const ids = ((view() || {}).nodes || []).map(p => p.id);
+  const any = ids.some(id => S.expanded.has(id));
+  if (any) ids.forEach(id => S.expanded.delete(id));
+  else ids.forEach(id => S.expanded.add(id));
+  renderAll();
 }
 function viewsWith(id){ return (S.doc.views || []).filter(v => (v.nodes || []).some(n => n.id === id)); }
 /* 편집 대상: 배치가 이미 그 키를 덮어쓰면 배치, 아니면 최상위 */
@@ -1206,17 +1236,8 @@ function annBox(n, base){
   return {x:x + dx, y:y + dy, w, h, side, min, moved:!!(dx || dy)};
 }
 function groupBox(g){
-  const ms = (g.memberIds || []).map(id => placeOf(id)).filter(Boolean).map(eff);
-  if (typeof g.x === 'number' && typeof g.y === 'number'){
-    const box = {x:g.x, y:g.y, w:num(g.w, 300), h:num(g.h, 200), auto:false};
-    if (ms.length){
-      const x1 = Math.max(box.x + box.w, ...ms.map(n => n.x + n._w + 20));
-      const y1 = Math.max(box.y + box.h, ...ms.map(n => n.y + n._h + 20));
-      box.w = x1 - box.x; box.h = y1 - box.y;
-    }
-    return box;
-  }
-  if (!ms.length) return null;
+  if (typeof g.x === 'number' && typeof g.y === 'number') return {x:g.x, y:g.y, w:num(g.w, 300), h:num(g.h, 200), auto:false};
+  const ms = (g.memberIds || []).map(id => placeOf(id)).filter(Boolean).map(eff); if (!ms.length) return null;
   const x0 = Math.min(...ms.map(n => n.x)) - 20, y0 = Math.min(...ms.map(n => n.y)) - 26;
   const x1 = Math.max(...ms.map(n => n.x + n._w)) + 20, y1 = Math.max(...ms.map(n => n.y + n._h)) + 20;
   return {x:x0, y:y0, w:x1 - x0, h:y1 - y0, auto:true};
@@ -1461,7 +1482,7 @@ function renderCanvas(){
     const stm = {'완료':icon('check', 11),'진행 중':icon('bolt', 11),'막힘':icon('alert', 11),'다음':icon('clock', 11),'잠정 채택':'잠정'}[pr.status] || '';
     const dim = (fltOn && !nodeMatch(n)) || (S.flt.done === 'dim' && pr.status === '완료');
     const modeCls = paint.mode === 'kind' ? 'cm-kind' : 'cm-status';
-    const cls = ['node', modeCls, stc, stExtra, n._compact ? 'compact' : '', stl.dashed ? 'dashed' : '', stl.color ? 'colored' : '', sel.k === 'node' && sel.id === p.id ? 'sel' : '', S.multi.has(p.id) ? 'msel' : '', dim ? 'dim' : '', sim.hits.has(p.id) ? 'sim-hit' : '', sim.fails.has(p.id) ? 'sim-fail' : ''].filter(Boolean).join(' ');
+    const cls = ['node', modeCls, stc, stExtra, n._compact ? 'compact' : '', stl.dashed ? 'dashed' : '', stl.color ? 'colored' : '', sel.k === 'node' && sel.id === p.id ? 'sel' : '', S.multi.has(p.id) ? 'msel' : '', dim ? 'dim' : '', sim.hits.has(p.id) ? 'sim-hit' : '', sim.fails.has(p.id) ? 'sim-fail' : '', (S.expanded && S.expanded.has(p.id)) ? 'open' : ''].filter(Boolean).join(' ');
     const tc = stl.color || tagColor(ti);
     html.push(`<div class="${cls}" data-id="${esc(p.id)}" data-type="${esc(n.type || '')}" data-st="${esc(paint.key)}" data-cm="${esc(paint.mode)}" style="left:${n.x}px;top:${n.y}px;width:${n._w}px;height:${n._h}px;--nc:${esc(paint.mode === 'kind' ? paint.solid : tc)}" title="${esc(n.title)}">`
       + nodeFlowHTML(n, p)
@@ -1487,7 +1508,7 @@ function renderCanvas(){
   if (!places.length && !(v.notes || []).length) html.push('<div class="empty-hint" style="top:60px">왼쪽 칸 상자를 끌어다 놓아 시작한다.</div>');
   world.innerHTML = html.join('');
   const c = cam(); if (c.fresh){ c.fresh = false; requestAnimationFrame(fit); }
-  applyCam(); renderTabs(); applyCanvasFocus();
+  applyCam(); renderTabs(); applyCanvasFocus(); syncExpandBtn();
 }
 /* ---------- 오른쪽 패널 ---------- */
 const F = (f, label, input) => `<div class="field"><label for="f-${f}">${esc(label)}</label>${input}</div>`;
@@ -1847,6 +1868,8 @@ function onDown(ev){
   if (S.ov){ const pk = pickOverviewTarget(t); S.drag = Object.assign(base, {mode:'pan', cx:cam().x, cy:cam().y, bg:true, ovkind:pk.kind, ovhit:pk.kind === 'n' || pk.kind === 'head' ? {v:pk.v, n:pk.n} : null, ovkey:pk.key, ove:pk.kind === 'e' ? {id:pk.id, view:pk.view, from:pk.from, to:pk.to} : null}); cv.setPointerCapture(ev.pointerId); ev.preventDefault(); return; }
   if (ev.button === 1 || S.tool === 'hand'){ S.drag = Object.assign(base, {mode:'pan', cx:cam().x, cy:cam().y}); }
   else if (t.closest('.eplus')){ ev.preventDefault(); openInsertMenu(t.closest('.eplus')); return; }
+  else if (t.closest('.nexp')){ ev.preventDefault(); ev.stopPropagation(); toggleExpand(t.closest('.nexp').dataset.exp); return; }
+  else if (t.closest('.lk.more')){ ev.preventDefault(); ev.stopPropagation(); toggleExpand(t.closest('.lk.more').dataset.id); return; }
   else if (t.closest('.lk') || t.closest('.nb.share')) return;
   else if (t.closest('.ann-toggle')){ const id = t.closest('.ann-toggle').dataset.toggle; ev.preventDefault(); mutate(`${id} 주석 접기/펼치기`, () => { const an = objTarget(id, 'annotation'); an.collapsed = !an.collapsed; S.sel = {k:'node', id}; }); return; }
   else if (t.closest('.ann-min')){ const id = t.closest('.ann-min').dataset.min; ev.preventDefault(); mutate(`${id} 주석 최소화`, () => { objTarget(id, 'annotation').minimized = true; S.sel = {k:'node', id}; }); return; }
@@ -2010,19 +2033,18 @@ function palDown(ev){
 /* ---------- 파일 ---------- */
 function loadDoc(raw, source){
   const {doc, warns} = normalize(raw);
-  S.doc = doc; S.rev++; S.fileLabel = null; S.handle = null; S.filePath = null; S.dirty = false; S.savedAt = ''; S.undo = []; S.redo = []; S.sel = null; S.cams = {}; S.multi.clear(); S.back = []; S.sim = null; S.ov = false; S.focus = null;
+  S.doc = doc; S.rev++; S.fileLabel = null; S.handle = null; S.filePath = null; S.dirty = false; S.savedAt = ''; S.undo = []; S.redo = []; S.sel = null; S.cams = {}; S.multi.clear(); S.expanded = new Set(); S.back = []; S.sim = null; S.ov = false; S.focus = null;
   const dv = (doc.meta || {}).defaultView; S.viewId = doc.views.some(v => v.id === dv) ? dv : (doc.views[0] || {}).id;
   if (!S.viewId){ doc.views.push({id:'flow', type:'흐름도', title:'흐름도', nodes:[], edges:[]}); S.viewId = 'flow'; }
   renderAll(); log(`${source} 불러옴 · 칸 ${(doc.nodes || []).length} · 보기 ${doc.views.length}`);
   warns.forEach(w => log(w, true));
   const iw = integrity(); if (iw.length) log(`규칙 경고 ${iw.length}건 (저장은 된다)`, true);
-  reportFittedOverlaps(source);
   updateTitle();
 }
 function newDoc(){
   pushUndo();
   S.doc = {format:'wftree', version:1, meta:{project:'새 워크플로우', version:'v1', date:new Date().toISOString().slice(0, 10), defaultView:'flow', docKind:'run'}, nodes:[], views:[{id:'flow', type:'흐름도', title:'흐름도', nodes:[], edges:[]}], issues:[]};
-  S.viewId = 'flow'; S.ov = false; S.sel = null; S.focus = null; S.cams = {}; S.fileLabel = null; S.handle = null; S.filePath = null; S.savedAt = ''; changed('새 문서 (실행취소로 되돌릴 수 있다)');
+  S.viewId = 'flow'; S.ov = false; S.sel = null; S.focus = null; S.cams = {}; S.expanded = new Set(); S.fileLabel = null; S.handle = null; S.filePath = null; S.savedAt = ''; changed('새 문서 (실행취소로 되돌릴 수 있다)');
 }
 
 /* ---------- 3단계: 보조 계산 ---------- */
@@ -2388,21 +2410,16 @@ function wrapItems(texts, maxW, size, weight, pad){
 }
 function cardLayout(n){
     const pr = n.props || {};
-    const compact = !!(n._compact || (n._h0 != null && n._h0 < 62));
-    const innerW = n._w - 22;
-    const tl = wrap(n.title || '', innerW, 13, 700); const titleTop = compact ? 0 : 26;
-    const dl = (!compact && pr.description) ? wrap(pr.description, innerW, 11, 500) : [];
-    const chips = []; if (!compact){ if (pr.owner) chips.push(pr.owner); if (pr.evidence) chips.push(pr.evidence); if (pr.time) chips.push(pr.time); if (Array.isArray(pr.inputs) && pr.inputs.length) chips.push('입력 ' + pr.inputs[0] + (pr.inputs.length > 1 ? ' +' + (pr.inputs.length - 1) : '')); }
-    const chipRows = chips.length ? wrapItems(chips, innerW, 10, 500, 10) : [];
-    const pills = (typeof linkPills === 'function' ? linkPills(n.id) : []).map(x => x.text);
-    const linkRows = pills.length ? wrapItems(pills, innerW, 10, 500, 14) : [];
-    const chipH = chipRows.reduce((s, row) => s + Math.max(...row.map(c => c.h || 16)) + 4, 0);
-    const linkH = linkRows.reduce((s, row) => s + Math.max(...row.map(c => c.h || 16)) + 4, 0);
-    const need = (compact ? 10 : titleTop + 8) + tl.length * 18 + (dl.length ? dl.length * 15 + 2 : 0) + chipH + (chipH ? 2 : 0) + linkH + (linkH ? 4 : 0) + 8;
-    const saved = n._h0 != null ? n._h0 : n._h;
-    const meas = (typeof measureFittedH === 'function') ? measureFittedH(n) : saved;
-    const h = Math.max(saved, need, meas);
-    return {compact, tl, dl, titleTop, chipRows, linkRows, h};
+    const compact = n._h < 62, innerW = n._w - 22;
+    const tl = wrap(n.title || '', innerW, 13, 700); const titleTop = compact ? 0 : 28;
+    const chips = []; if (pr.owner) chips.push(pr.owner); if (pr.evidence) chips.push(pr.evidence); if (pr.time) chips.push(pr.time); if (Array.isArray(pr.inputs) && pr.inputs.length) chips.push('입력 ' + pr.inputs[0] + (pr.inputs.length > 1 ? ' +' + (pr.inputs.length - 1) : ''));
+    // 칩은 넘치면 다음 줄로, 한 줄보다 길면 말줄임
+    const chipRows = []; if (chips.length && !compact){ const maxW = n._w - 22; let row = [], used = 0;
+      for (let c of chips){ let w = measure(c, 10, 500) + 10; if (w > maxW){ while (c.length > 1 && measure(c + '…', 10, 500) + 10 > maxW) c = c.slice(0, -1); c += '…'; w = measure(c, 10, 500) + 10; }
+        if (row.length && used + w > maxW){ chipRows.push(row); row = []; used = 0; } row.push({c, w}); used += w + 4; }
+      if (row.length) chipRows.push(row); }
+    const need = (compact ? 12 : titleTop + 6) + tl.length * 17 + chipRows.length * 20 + (chipRows.length ? 2 : 0) + 6, h = Math.max(n._h, need);
+    return {compact, tl, titleTop, chipRows, h};
 }
 function buildScene(v, opt){
   const idp = (opt && opt.idp) || '';
@@ -2436,7 +2453,7 @@ function buildScene(v, opt){
     const paint = nodePaint(n);
     const fill = paint.fill, stroke = paint.stroke;
     const tc = stl.color || tagColor(ti), ink = stl.color ? '#ffffff' : tagInk(ti);
-    const {compact, tl, dl, titleTop, chipRows, linkRows} = n._cl, h = n._h;
+    const {compact, tl, titleTop, chipRows} = n._cl, h = n._h;
     grow(n.x, n.y, n._w, h);
     const sw = (paint.mode === 'status' && paint.key === 'blocked') ? 2.2 : 1.5;
     add({t:'rect', aid:`n-${v.id}-${p.id}`, x:n.x, y:n.y, w:n._w, h, r:10, fill, stroke, sw, dash:stl.dashed ? [5, 4] : null, op:1, st:paint.key, cm:paint.mode});
@@ -2447,36 +2464,19 @@ function buildScene(v, opt){
       add({t:'text', x:n.x + 18, y:n.y + 21, s:10, wt:700, fill:ink, text:ti.label});
       add({t:'text', x:n.x + n._w - 10, y:n.y + 21, s:10, wt:700, fill:C('--muted'), text:p.id, anchor:'end'});
       ty = n.y + titleTop + 16;
-    } else ty = n.y + 16;
-    tl.forEach((l, i) => add({t:'text', x:n.x + 12, y:ty + i * 18, s:13, wt:700, fill:C('--ink'), text:l}));
-    let cy = ty + tl.length * 18;
-    (dl || []).forEach((l, i) => add({t:'text', x:n.x + 12, y:cy + 12 + i * 15, s:11, wt:500, fill:C('--ink2'), text:l}));
-    if (dl && dl.length) cy += dl.length * 15 + 2;
-    (chipRows || []).forEach(row => {
-      let cx = n.x + 12; const rh = Math.max(16, ...row.map(c => c.h || 16));
-      for (const it of row){
-        const lines = it.lines || String(it.c || '').split('\n');
-        add({t:'rect', x:cx, y:cy, w:it.w, h:rh, r:5, fill:C('--btn'), stroke:C('--line'), sw:1});
-        lines.forEach((ln, li) => add({t:'text', x:cx + 5, y:cy + 12 + li * 13, s:10, wt:500, fill:C('--ink2'), text:ln}));
-        cx += it.w + 4;
-      }
-      cy += rh + 4;
-    });
+    } else ty = n.y + (h - tl.length * 17) / 2 + 13;
+    tl.forEach((l, i) => add({t:'text', x:n.x + 12, y:ty + i * 17, s:13, wt:700, fill:C('--ink'), text:l}));
+    chipRows.forEach((row, ri) => { let cx = n.x + 12; const cy = ty + tl.length * 17 - 4 + ri * 20;
+      for (const {c, w} of row){ add({t:'rect', x:cx, y:cy, w, h:16, r:5, fill:C('--btn'), stroke:C('--line'), sw:1}); add({t:'text', x:cx + 5, y:cy + 12, s:10, wt:500, fill:C('--ink2'), text:c}); cx += w + 4; } });
     if (s){ const lab = {'완료':'완료','진행 중':'진행','막힘':'막힘','다음':'다음','잠정 채택':'잠정','대기':''}[s]; if (lab){ const w = measure(lab, 9, 700) + 10; add({t:'rect', x:n.x + n._w - w + 6, y:n.y - 9, w, h:17, r:8, fill:stroke}); add({t:'text', x:n.x + n._w - w + 11, y:n.y + 3, s:9, wt:700, fill:C('--accentInk'), text:lab}); } }
-    const pills = typeof linkPills === 'function' ? linkPills(p.id) : [];
-    let pi = 0;
-    (linkRows || []).forEach(row => {
-      let cx = n.x + 12; const rh = Math.max(16, ...row.map(c => c.h || 16));
-      for (const it of row){
-        const pl = pills[pi++];
-        const lines = it.lines || String(it.c || '').split('\n');
-        const href = !pl ? null : (pl.kind === 'out' ? (pl.ok ? `#${idp}n-${pl.view}-${pl.nodeId}` : null) : ((pl.ids && viewsWith(pl.ids[0])[0]) ? `#${idp}n-${viewsWith(pl.ids[0])[0].id}-${pl.ids[0]}` : null));
-        add({t:'rect', x:cx, y:cy, w:it.w, h:rh, r:8, fill:C('--accentSoft'), stroke:C('--accent'), sw:1, href});
-        lines.forEach((ln, li) => add({t:'text', x:cx + 6, y:cy + 12 + li * 13, s:10, wt:500, fill:C('--accent'), text:ln, href}));
-        cx += it.w + 4;
-      }
-      cy += rh + 4;
-    });
+    { const pills = linkPills(p.id); const cy = n.y + h - 19, maxR = n.x + n._w - 6; let cx = n.x + 8;
+      const items = pills.length <= 1 ? pills : [{text:'연결 ' + pills.length, kind:'more'}];
+      items.forEach(pl => {
+        let t = pl.text; const room = maxR - cx; if (room < 36) return; let w = measure(t, 10, 500) + 12;
+        if (w > room){ while (t.length > 3 && measure(t + '…', 10, 500) + 12 > room) t = t.slice(0, -1); t += '…'; w = measure(t, 10, 500) + 12; }
+        const href = pl.kind === 'out' ? (pl.ok ? `#${idp}n-${pl.view}-${pl.nodeId}` : null) : (pl.kind === 'more' ? null : (viewsWith(pl.ids[0])[0] ? `#${idp}n-${viewsWith(pl.ids[0])[0].id}-${pl.ids[0]}` : null));
+        add({t:'rect', x:cx, y:cy, w, h:16, r:8, fill:C('--accentSoft'), stroke:C('--accent'), sw:1, href}); add({t:'text', x:cx + 6, y:cy + 12, s:10, wt:500, fill:C('--accent'), text:t, href}); cx += w + 4;
+      }); }
     const a = annBox(n);
     if (a){
       const an = n.annotation;
@@ -3078,7 +3078,7 @@ function bind(){
     }).catch(go);
   };
 
-  $('#btnZoomIn').onclick = () => zoomAt(1.2); $('#btnZoomOut').onclick = () => zoomAt(1 / 1.2); $('#btnFit').onclick = fit;
+  $('#btnZoomIn').onclick = () => zoomAt(1.2); $('#btnZoomOut').onclick = () => zoomAt(1 / 1.2); $('#btnFit').onclick = fit; if ($('#btnToggleCards')) $('#btnToggleCards').onclick = toggleExpandAll;
   $('#zoomPct').addEventListener('change', e => { const z = parseFloat(e.target.value); if (isFinite(z)) zoomAt(Math.min(300, Math.max(20, z)) / 100 / cam().z); e.target.blur(); });
   $('#zoomPct').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.dispatchEvent(new Event('change')); });
   $('#toolSelect').onclick = () => setTool('select'); $('#toolHand').onclick = () => setTool('hand');
@@ -3276,12 +3276,15 @@ function linkPills(id){
   for (const key in groups){ const g = groups[key]; pills.push({kind:'back', text:`← 쓰이는 곳: ${g.view ? viewLabel(g.view) : '?'} ${g.ids.join('·')}`, to:id, view:key, ids:g.ids}); }
   return pills;
 }
-function linkStripHTML(id){
+function linkStripHTML(id, open){
   const pills = linkPills(id); if (!pills.length) return '';
-  const shown = pills.map(p => p.kind === 'out'
+  const mk = p => p.kind === 'out'
     ? `<span class="lk out${p.ok ? '' : ' bad'}" data-lk="out" data-from="${esc(p.from)}" data-i="${p.i}" title="${esc(p.ok ? '누르면 연결된 보기로 이동' : '연결 대상이 없다')}">${esc(p.text)}</span>`
-    : `<span class="lk back" data-lk="back" data-to="${esc(p.to)}" data-v="${esc(p.view)}" title="누르면 이 칸을 쓰는 칸으로 이동">${esc(p.text)}</span>`).join('');
-  return `<div class="nlinks">${shown}</div>`;
+    : `<span class="lk back" data-lk="back" data-to="${esc(p.to)}" data-v="${esc(p.view)}" title="누르면 이 칸을 쓰는 칸으로 이동">${esc(p.text)}</span>`;
+  if (open) return `<div class="nlinks">${pills.map(mk).join('')}</div>`;
+  if (pills.length === 1) return `<div class="nlinks">${mk(pills[0])}</div>`;
+  const tip = pills.map(p => p.text).join(' / ');
+  return `<div class="nlinks"><span class="lk more" data-lk="more" data-id="${esc(id)}" title="${esc(tip)}">연결 ${pills.length}</span></div>`;
 }
 function centerOn(id){
   const p = placeOf(id); if (!p) return; const n = eff(p), r = $('#canvas').getBoundingClientRect(), c = cam();
@@ -3296,6 +3299,7 @@ function jumpTo(vid, nid, why){
   toast(why || `'${viewLabel(v)}'의 ${nid}로 왔다 · 왼쪽 위 '돌아가기'`);
 }
 function linkClick(el, ev){
+  if (el.dataset.lk === 'more'){ if (ev) ev.preventDefault(); toggleExpand(el.dataset.id); return; }
   if (el.dataset.lk === 'out'){
     const n = canonOf(el.dataset.from), l = n && (n.links || [])[+el.dataset.i]; if (!l) return;
     return jumpTo(l.view, l.nodeId, `${el.dataset.from} → '${viewLabel(viewById(l.view))}'의 ${linkTargetLabel(l)}`);
@@ -4191,7 +4195,7 @@ function tabsInit(){ if (!Array.isArray(S.tabs) || !S.tabs.length){ S.tabs = [{i
 const tabRec = id => (S.tabs || []).find(t => t.id === id);
 const tabIndex = id => (S.tabs || []).findIndex(t => t.id === id);
 function blankTabState(doc){
-  return {doc, viewId:(doc && doc.views && doc.views[0] || {}).id, sel:null, multi:[], cams:{}, undo:[], redo:[], dirty:false, fileLabel:null, handle:null, filePath:null, savedAt:'', back:[], ov:false, focus:null, sim:null, runs:[], srcHash:null};
+  return {doc, viewId:(doc && doc.views && doc.views[0] || {}).id, sel:null, multi:[], expanded:[], cams:{}, undo:[], redo:[], dirty:false, fileLabel:null, handle:null, filePath:null, savedAt:'', back:[], ov:false, focus:null, sim:null, runs:[], srcHash:null};
 }
 function stashActive(){
   tabsInit();
@@ -4199,6 +4203,7 @@ function stashActive(){
   const st = {};
   for (const k of TAB_KEYS) st[k] = S[k];
   st.multi = Array.from(S.multi);
+  st.expanded = Array.from(S.expanded || []);
   t.st = st;
 }
 function unstash(t){
@@ -4206,6 +4211,7 @@ function unstash(t){
   for (const k of TAB_KEYS) S[k] = st[k];
   if (!Array.isArray(S.undo)) S.undo = []; if (!Array.isArray(S.redo)) S.redo = []; if (!S.cams) S.cams = {}; if (!Array.isArray(S.back)) S.back = []; if (!Array.isArray(S.runs)) S.runs = [];
   S.multi.clear(); (st.multi || []).forEach(x => S.multi.add(x));
+  S.expanded = new Set(st.expanded || []);
   t.st = null; S.tabId = t.id;
 }
 /* 탭을 바꾸기 전에 그 자리에서 고치던 글을 반영하고 떠 있는 메뉴를 닫는다. */
@@ -4529,7 +4535,7 @@ function planRulesExportHTML(doc){
   return `<section id="planRules" class="planrules"><h2>기획 규칙 <small>개발 내내 지킬 준수사항 ${rules.length}개</small></h2><ol>${rules.map(r => `<li>${xesc(r.text || '').replace(/\n/g, '<br>')}</li>`).join('')}</ol></section>`;
 }
 
-window.__wf = { buildOverviewScene, sceneCanvas, sceneSVG, enterOverview, get ov(){ return S.ov; }, get focus(){ return S.focus; }, get dirty(){ return S.dirty; }, get fileLabel(){ return S.fileLabel; }, get lastPdf(){ return S.lastPdf; }, jumpTo, linkPills, viewOnlyHTML, buildScene, get doc(){ return S.doc; }, get viewId(){ return S.viewId; }, get sel(){ return S.sel; }, get cam(){ return cam(); }, get undoLen(){ return S.undo.length; }, integrity, view:() => view(), eff:id => eff(placeOf(id)), scanDoc:d => scanDoc(d || S.doc), get runs(){ return S.runs; }, get flt(){ return S.flt; }, get lastScene(){ return S.lastScene; }, get multi(){ return Array.from(S.multi); }, overlaps:vid => overlaps(vid), overlapPairs:vid => overlapPairs(vid), reportFittedOverlaps, toMermaid:() => toMermaid(view()), buildSVG:() => sceneSVG(buildScene(view()), 1), get colorBy(){ return S.colorBy; }, setColorBy:(m, p)=>setColorBy(m, p !== false), statusKey, nodePaint, viewStatusCounts, cssVar, statusOf, get build(){ return APP_BUILD; }, showUpdateBar:() => { const b = $('#updBar'); if (b) b.hidden = false; }, get chrome(){ return S.chrome; }, startTitleEdit, startDescEdit, startBodyEdit, startAnnEdit, startGroupTitleEdit, startEdgeLabelEdit, startViewTitleEdit, startInlineEdit, applyChrome, saveChrome, loadChrome, get pinch(){ return !!S.pinch; }, get ptrCount(){ return S.ptrs.size; }, syncChrome, togglePanel, closeDrawers, isTouchUi, isCompactLayout, idbGet:() => idbOp('readonly', st => st.get('auto')), get tabs(){ tabsInit(); return S.tabs.map(t => { const on = t.id === S.tabId, st = on ? S : (t.st || {}); return {id:t.id, active:on, title:tabTitleOf(st.doc), dirty:!!st.dirty, fileLabel:st.fileLabel || null, undoLen:(st.undo || []).length, viewId:st.viewId}; }); }, get tabId(){ return S.tabId; }, switchTab, newTab, closeTab, cycleTab, planRules:() => clone(planRulesOf()), addPlanRule, delPlanRule, movePlanRule, startPlanRuleEdit, autosaveNow, undo, redo };
+window.__wf = { buildOverviewScene, sceneCanvas, sceneSVG, enterOverview, get ov(){ return S.ov; }, get focus(){ return S.focus; }, get dirty(){ return S.dirty; }, get fileLabel(){ return S.fileLabel; }, get lastPdf(){ return S.lastPdf; }, jumpTo, linkPills, viewOnlyHTML, buildScene, get doc(){ return S.doc; }, get viewId(){ return S.viewId; }, get sel(){ return S.sel; }, get cam(){ return cam(); }, get undoLen(){ return S.undo.length; }, integrity, view:() => view(), eff:id => eff(placeOf(id)), scanDoc:d => scanDoc(d || S.doc), get runs(){ return S.runs; }, get flt(){ return S.flt; }, get lastScene(){ return S.lastScene; }, get multi(){ return Array.from(S.multi); }, overlaps:vid => overlaps(vid), overlapPairs:vid => overlapPairs(vid), reportFittedOverlaps, isNodeOpen, toggleExpand, toggleExpandAll, get expanded(){ return Array.from(S.expanded || []); }, toMermaid:() => toMermaid(view()), buildSVG:() => sceneSVG(buildScene(view()), 1), get colorBy(){ return S.colorBy; }, setColorBy:(m, p)=>setColorBy(m, p !== false), statusKey, nodePaint, viewStatusCounts, cssVar, statusOf, get build(){ return APP_BUILD; }, showUpdateBar:() => { const b = $('#updBar'); if (b) b.hidden = false; }, get chrome(){ return S.chrome; }, startTitleEdit, startDescEdit, startBodyEdit, startAnnEdit, startGroupTitleEdit, startEdgeLabelEdit, startViewTitleEdit, startInlineEdit, applyChrome, saveChrome, loadChrome, get pinch(){ return !!S.pinch; }, get ptrCount(){ return S.ptrs.size; }, syncChrome, togglePanel, closeDrawers, isTouchUi, isCompactLayout, idbGet:() => idbOp('readonly', st => st.get('auto')), get tabs(){ tabsInit(); return S.tabs.map(t => { const on = t.id === S.tabId, st = on ? S : (t.st || {}); return {id:t.id, active:on, title:tabTitleOf(st.doc), dirty:!!st.dirty, fileLabel:st.fileLabel || null, undoLen:(st.undo || []).length, viewId:st.viewId}; }); }, get tabId(){ return S.tabId; }, switchTab, newTab, closeTab, cycleTab, planRules:() => clone(planRulesOf()), addPlanRule, delPlanRule, movePlanRule, startPlanRuleEdit, autosaveNow, undo, redo };
 init();
 })();
 </script>
